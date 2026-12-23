@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disco Samovar</title>
+<meta name="description" content="Disco Samovar: независимая игровая студия. Проекты и контакты для издателей и прессы.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Disco Samovar">
+<meta property="og:description" content="Независимая игровая студия: один человек и голубь.">
+<meta property="og:url" content="https://discosamovar.com/">
+<meta property="og:image" content="https://discosamovar.com/img/og-studio.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://discosamovar.com/">
+<link rel="icon" href="img/icon.png">
+<script>try{document.documentElement.dataset.theme=localStorage.theme||'dark'}catch{}</script>
+<style>
+@font-face{font-family:Tektur;src:url(font/tektur.ttf);font-weight:400 900;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:Fira;src:url(font/fira.ttf);font-weight:600;font-display:swap}
+@property --r{syntax:"<length>";inherits:false;initial-value:0px}
+:root{--bg:#0b1016;--ink:#fdf0d8;--mute:#a9b3b8;--line:#fdf0d833;--hot:#ff3f9f;--gold:#ffb21f;color-scheme:dark}
+[data-theme=light]{--bg:#f8ecd9;--ink:#16252b;--mute:#5a625f;--line:#16252b33;--hot:#c2136f;color-scheme:light}
+[data-theme=white]{--bg:#fff;--ink:#0c0c0c;--mute:#5c5c5c;--line:#0003;--hot:#d3200f;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 clamp(18px,1.25vw,24px)/1.5 Fira,"Arial Narrow",Arial,sans-serif;overflow-x:clip;--gap:max(5vw,18px)}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}img{display:block;max-width:100%}a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;color:inherit;cursor:pointer}
+h2{font:850 clamp(38px,5vw,92px)/1 Tektur,Impact,sans-serif;text-wrap:balance}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 1.5em;border:0;border-radius:8px;background:var(--gold);color:#16130b;font:800 clamp(18px,1.3vw,24px)/1.1 Tektur,Impact,sans-serif;text-decoration:none}
+.btn:hover{background:#ffc44f}
+.btn.b{background:var(--ink);color:var(--bg)}.btn.b:hover{opacity:.86}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+section{padding:clamp(56px,7vw,130px) var(--gap)}
+
+/* смена темы: зеркальный шар рассыпает кружки, в них проступает новая страница */
+::view-transition{pointer-events:none}
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:dots .9s cubic-bezier(.4,0,.6,1);mask:radial-gradient(circle,#000 var(--r),#0000 calc(var(--r) + 1px)) 50% 50%/64px 64px;--r:64px}
+@keyframes dots{from{--r:0px}to{--r:48px}}
+
+header{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate;display:grid;place-items:center;text-align:center;padding:90px var(--gap) 40px}
+#yard,#sky,#ball{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{object-fit:cover;object-position:50% 40%}
+#ball{mix-blend-mode:multiply}[data-theme=dark] #ball{mix-blend-mode:screen}
+:root:not([data-theme=dark]) :is(#yard,#sky){display:none}
+[data-theme=dark] header::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(#0b101600,var(--bg));z-index:0}
+.mid{position:relative;z-index:2;display:grid;justify-items:center;gap:clamp(18px,2.2vh,30px)}
+#bird{border:0;background:none;padding:0;border-radius:20px;will-change:transform}
+#bird img{width:auto;height:min(56svh,60vw);aspect-ratio:1400/988;object-fit:contain}
+#bird.go img{animation:coo .5s 4}
+@keyframes coo{30%{transform:rotate(-2.5deg) scale(1.03)}70%{transform:rotate(2.5deg)}}
+.mid p{font-size:clamp(20px,1.7vw,32px);line-height:1.35;text-wrap:balance}
+.mid .acts{justify-content:center}
+nav{position:absolute;z-index:5;top:20px;left:var(--gap);right:var(--gap);display:flex;justify-content:flex-end;align-items:center;gap:16px}
+nav div{display:flex;gap:2px;padding:4px;border-radius:30px;background:var(--bg);box-shadow:0 0 0 1px var(--line)}
+nav button{width:44px;height:44px;border:0;border-radius:50%;background:none;font:700 16px Tektur,sans-serif;display:grid;place-items:center}
+nav [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+nav i{width:22px;height:22px;border-radius:50%;border:2px solid #777}
+nav span{margin-right:auto;display:flex;gap:26px;padding:0 24px;min-height:52px;align-items:center;border-radius:30px;background:var(--bg);box-shadow:0 0 0 1px var(--line)}
+nav span a{text-decoration:none;padding:10px 0}nav span a:hover{text-decoration:underline}
+
+/* проекты */
+#games{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,4vw,80px);align-items:center}
+#games h2{margin-bottom:.6em}
+#list button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:22px 0;color:var(--mute);font:800 clamp(24px,2.3vw,42px)/1.1 Tektur,Impact,sans-serif}
+#list small{display:block;font:600 clamp(16px,1.1vw,20px)/1.4 Fira,Arial,sans-serif;margin-top:.35em}
+#list [aria-pressed=true]{color:var(--ink);border-top:5px solid var(--hot);padding-top:18px}
+#info{border-top:1px solid var(--line);padding-top:22px;min-height:14.5em}
+#info p+*{margin-top:1.1em}#info .btn{margin-right:8px}
+#shot{display:block;position:relative;overflow:hidden;border-radius:14px;aspect-ratio:16/10;background:#0b1016}
+#shot img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transition:transform .8s}
+a#shot[href]:hover img{transform:scale(1.04)}
+
+/* издателям */
+#pub{background:var(--gold);color:#16130b}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,100px);align-items:start}
+#pub .lead{font-size:clamp(20px,1.7vw,30px);line-height:1.4;margin:.9em 0 1.3em}
+#pub .btn{background:#16130b;color:#ffe9bd}#pub .btn:hover{background:#38301c}
+#pub .btn.w{background:#fff4dc;color:#16130b}
+#pub dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:18px;padding:16px 0;border-top:2px solid #16130b}
+#pub dt{font-family:Tektur,sans-serif;font-weight:800}
+
+/* ссылки */
+#links ul{list-style:none;margin-top:clamp(24px,3vw,48px)}
+#links li a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:20px;align-items:center;padding:clamp(18px,1.7vw,30px) 0;border-top:1px solid var(--line);text-decoration:none}
+#links li:last-child a{border-bottom:1px solid var(--line)}
+#links b{font:800 clamp(26px,2.6vw,48px)/1 Tektur,Impact,sans-serif}
+#links span{color:var(--mute)}
+#links svg{width:30px;transition:transform .2s}
+#links a:hover b{color:var(--hot)}#links a:hover svg{transform:translate(5px,-5px)}
+footer{padding:0 var(--gap) 44px;display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;color:var(--mute);font-size:16px}
+
+@media(max-width:860px){
+  nav span{display:none}
+  #games,.two{grid-template-columns:minmax(0,1fr)}
+  #shot{order:-1}#info{min-height:0}
+  #bird img{height:auto;width:min(88vw,520px)}
+  #links li a{grid-template-columns:minmax(0,1fr) auto}#links span{grid-row:2;grid-column:1/-1;margin-top:-10px}
+}
+@media(max-width:460px){.acts .btn{width:100%}#pub dl div{grid-template-columns:minmax(0,1fr);gap:2px}.mid .acts{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::view-transition-new(root){animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header id="top">
+  <img id="sky" src="img/yard-s.webp" srcset="img/yard-s.webp 1280w,img/yard.webp 2560w" sizes="max(100vw,178vh)" alt="">
+  <canvas id="yard" aria-hidden="true"></canvas>
+  <canvas id="ball" aria-hidden="true"></canvas>
+  <nav>
+    <span><a href="#games" data-t="n1">Проекты</a><a href="#pub" data-t="n2">Издателям</a><a href="#links" data-t="n3">Ссылки</a></span>
+    <div id="themes"><button data-v="white" title="Белая" aria-label="Белая тема"><i style="background:#fff"></i></button><button data-v="light" title="Светлая" aria-label="Светлая тема"><i style="background:#ecd2ae"></i></button><button data-v="dark" title="Тёмная" aria-label="Тёмная тема"><i style="background:#14212d"></i></button></div>
+    <div id="langs"><button data-v="ru" aria-label="Русский">Ру</button><button data-v="en" aria-label="English">En</button></div>
+  </nav>
+  <div class="mid">
+    <h1><button id="bird" aria-label="Disco Samovar"><img id="logo" src="img/logo.webp" width="1400" height="988" alt="Disco Samovar"></button></h1>
+    <p data-t="hi">Независимая игровая студия.<br>Один человек, один голубь и физика, которая всё ломает.</p>
+    <div class="acts"><a class="btn" href="#games" data-t="b1">Наши проекты</a><a class="btn b" href="#pub" data-t="b2">Издателям и прессе</a></div>
+  </div>
+</header>
+
+<main>
+<section id="games">
+  <div>
+    <h2 data-t="g0">Проекты</h2>
+    <div id="list">
+      <button data-p="0" aria-pressed="true"><span data-t="p1">Бюро разрушений</span><small data-t="p2">В разработке. Демо скоро, выход Q1 2027</small></button>
+      <button data-p="1" aria-pressed="false"><span data-t="p3">Следующая игра</span><small data-t="p4">Участок свободен</small></button>
+    </div>
+    <div id="info" aria-live="polite"><p id="say"></p><a class="btn" id="open" href="bureau/" data-t="b3">Открыть страницу игры</a> <a class="btn b" id="watch" href="bureau/#media" data-t="b4" hidden>Видео и кадры</a></div>
+  </div>
+  <a id="shot" href="bureau/" aria-label="Бюро разрушений"><img id="pic" src="img/bureau.webp" alt=""></a>
+</section>
+
+<section id="pub">
+  <div class="two">
+    <div>
+      <h2 data-t="u0">Издателям и прессе</h2>
+      <p class="lead" data-t="u1">Открыты к предложениям издателей. Подробности о «Бюро разрушений» расскажем по почте.</p>
+      <div class="acts"><a class="btn" href="mailto:hello@discosamovar.com?subject=Demolition%20Bureau" data-t="u2">Написать нам</a><button class="btn w" id="copy" data-t="u3">Скопировать почту</button></div>
+    </div>
+    <dl>
+      <div><dt data-t="d1">Игра</dt><dd data-t="d2">«Бюро разрушений», Demolition Bureau. Физическая игра про снос домов по заказам</dd></div>
+      <div><dt data-t="d3">Стадия</dt><dd data-t="d4">Играбельная сборка: панельный двор и античность, заказы, песочница</dd></div>
+      <div><dt data-t="d5">Платформа</dt><dd data-t="d6">PC, Unreal Engine 5.9</dd></div>
+      <div><dt data-t="d15">Технологии</dt><dd data-t="d16">Трассировка путей и DLSS, расчёт огня и дыма на видеокарте, взрывы по опубликованным формулам, дома по типовым сериям. <a href="bureau/#tech">Подробнее</a></dd></div>
+      <div><dt data-t="d7">Языки</dt><dd data-t="d8">Русский и английский</dd></div>
+      <div><dt data-t="d9">Выход</dt><dd data-t="d10">Q1 2027, дальше новые эпохи и заказы в обновлениях</dd></div>
+      <div><dt data-t="d11">Команда</dt><dd data-t="d12">Один разработчик</dd></div>
+      <div><dt data-t="d13">Почта</dt><dd><a href="mailto:hello@discosamovar.com">hello@discosamovar.com</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="links">
+  <h2 data-t="l0">Где нас найти</h2>
+  <ul>
+    <li><a href="https://boosty.to/perseval"><b>Boosty</b><span data-t="l1">Ход разработки, голосования и поддержка</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 19 19 5M7 5h12v12"/></svg></a></li>
+    <li><a href="https://www.youtube.com/@perseval_BLR"><b>YouTube</b><span data-t="l2">Ролики об игре и тесты железа</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 19 19 5M7 5h12v12"/></svg></a></li>
+    <li><a href="mailto:hello@discosamovar.com"><b data-t="l4">Почта</b><span>hello@discosamovar.com</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 19 19 5M7 5h12v12"/></svg></a></li>
+  </ul>
+</section>
+</main>
+<footer><span>© 2026 Disco Samovar</span><span data-t="f1">Unreal и Unreal Engine являются товарными знаками Epic Games, Inc.</span></footer>
+
+<script src="media.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),R=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const keep=(k,v)=>{try{localStorage[k]=v}catch{}},had=k=>{try{return localStorage[k]}catch{}};
+
+/* ---------- языки */
+const EN={n1:'Projects',n2:'Publishers',n3:'Links',hi:'An independent game studio.<br>One person, one pigeon and physics that breaks everything.',b1:'Our projects',b2:'Publishers and press',b3:'Open the game page',b4:'Videos and screenshots',
+g0:'Projects',p1:'Demolition Bureau',p2:'In development. Demo soon, release Q1 2027',p3:'The next game',p4:'The lot is vacant',
+u0:'Publishers and press',u1:'We are open to offers from publishers. Write to us for the details of Demolition Bureau.',u2:'Write to us',u3:'Copy the address',
+d1:'Game',d2:'Demolition Bureau. A physics game about knocking houses down to order',d3:'Stage',d4:'Playable build: a panel-block yard and antiquity, orders, sandbox',d5:'Platform',d6:'PC, Unreal Engine 5.9',d15:'Technology',d16:'Path tracing and DLSS, fire and smoke simulated on the graphics card, blasts by published formulas, houses from standard series. <a href="bureau/#tech">More</a>',d7:'Languages',d8:'English and Russian',d9:'Release',d10:'Q1 2027, then new eras and orders in updates',d11:'Team',d12:'One developer',d13:'Email',
+l0:'Where to find us',l1:'Development progress, votes and support',l2:'Game videos and hardware tests',l4:'Email',f1:'Unreal and Unreal Engine are trademarks of Epic Games, Inc.'};
+const P=[{img:'img/bureau.webp',url:'bureau/',ru:'Заказчик просит снести дом и не задеть соседей. Ставите заряды, жмёте пуск, дальше дом решает сам: у каждого есть стены, мебель и расчёт нагрузок.',en:'A client wants a house gone and the neighbours untouched. Place the charges, press the button, and the house decides the rest: each one has walls, furniture and a load model.'},
+{img:'img/lot.webp',ru:'Проекта ещё нет. Голубь осматривает место и просит не торопить.',en:'There is no project yet. The pigeon is inspecting the site and asks not to be rushed.'}];
+const T=[...document.querySelectorAll('[data-t]')],RU=T.map(e=>e.innerHTML);let L='ru',cur=0;
+const paint=()=>{const th=R.dataset.theme;$('#logo').src=th=='white'?'img/logo-bw.webp':'img/logo.webp';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==th||b.dataset.v==L))};
+const pick=i=>{cur=i;const p=P[i];$('#say').textContent=p[L];$('#pic').src=p.img;const s=$('#shot'),o=$('#open');o.hidden=!p.url;o.style.display=p.url?'':'none';$('#watch').style.display=p.url&&typeof MEDIA!='undefined'&&MEDIA.bureau?.length?'':'none';$('#watch').hidden=false;p.url?s.setAttribute('href',p.url):s.removeAttribute('href');document.querySelectorAll('#list button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i))};
+$('#list').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.p)};
+const lang=l=>{L=l;R.lang=l;T.forEach((e,i)=>e.innerHTML=l=='en'?EN[e.dataset.t]:RU[i]);pick(cur);paint()};
+$('#langs').onclick=e=>{const b=e.target.closest('button');if(b){lang(b.dataset.v);keep('lang',L)}};
+$('#copy').onclick=async()=>{const b=$('#copy'),t=b.innerHTML;let ok=true;try{await navigator.clipboard.writeText('hello@discosamovar.com')}catch{ok=false}b.textContent=ok?(L=='en'?'Copied':'Скопировано'):'hello@discosamovar.com';setTimeout(()=>b.innerHTML=t,1800)};
+
+/* ---------- ночной двор: у каждого окна свой ритм, картинка чуть едет за мышью */
+let party=0,eye=[0,0],aim=[0,0],seen=true;const sky=$('#sky'),cv=$('#yard');let gl,U={},live=false;
+const yard=()=>{const mask=new Image;mask.onload=()=>{try{
+  gl=cv.getContext('webgl',{alpha:false});if(!gl)throw 0;const pr=gl.createProgram();
+  for(const[k,s]of[[gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0,1);}'],[gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D bg,mk;uniform vec4 s;uniform vec2 m;uniform float t,p;
+    vec3 hue(float h){return clamp(abs(fract(h+vec3(0.,.667,.333))*6.-3.)-1.,0.,1.);}
+    void main(){vec2 u=s.zw+v*s.xy;u=.5+(u-.5)*.975+m*.008;
+    vec3 k=texture2D(mk,u).rgb;                                        // r: окно, g: номер окна, b: небо
+    vec2 w=vec2(sin(u.y*9.+t*.10)+sin(u.y*17.-t*.07),cos(u.x*7.+t*.09))*.0035*k.b;
+    vec3 c=texture2D(bg,u+w).rgb;float id=k.g;
+    float slow=.5+.5*sin(t*(.25+id*.7)+id*80.),beat=pow(.5+.5*sin(t*6.6+floor(id*4.)*1.57),3.);
+    float on=mix(mix(.38,1.25,smoothstep(.15,.5,slow)),beat*1.9+.12,p);
+    float l=dot(c,vec3(.35,.45,.2));vec3 paint=mix(c,hue(id*3.+floor(t*1.05)*.17)*l*1.9,p*.75);
+    c=mix(c,paint*on,k.r);gl_FragColor=vec4(c,1.);}`]]){const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);gl.attachShader(pr,o)}
+  gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  [sky,mask].forEach((im,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[k,x]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,x);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im)});
+  for(const n of['bg','mk','s','m','t','p'])U[n]=gl.getUniformLocation(pr,n);gl.uniform1i(U.bg,0);gl.uniform1i(U.mk,1);live=true}catch(e){live=false;cv.style.display='none'}};
+  mask.src='img/yard-mask.webp'};
+if(still)cv.style.display='none';else sky.complete&&sky.naturalWidth?yard():sky.addEventListener('load',yard,{once:true});
+
+/* ---------- зайчики от зеркального шара */
+const ball=$('#ball'),B=ball.getContext('2d'),COL={dark:['#ff2f9a','#18d6c8','#ffae22','#8d4dff'],light:['#ff9fc9','#8fded5','#ffd27a','#cdb0f5'],white:['#dcdcdc','#ececec','#d0d0d0','#e23a2a']};
+const spots=Array.from({length:84},(_,i)=>{const r=i%7,f=(r-3)/3.4;return{f,a:Math.floor(i/7)/12*Math.PI*2+r*.35,c:(i*7+r)%4,s:.75+((i*37)%50)/100}});
+const spotsDraw=(t,W,H,q)=>{const th=R.dataset.theme;ball.width!=W*q|0&&(ball.width=W*q);ball.height!=H*q|0&&(ball.height=H*q);B.setTransform(q,0,0,q,0,0);B.clearRect(0,0,W,H);
+  const z=Math.max(W,H*1.2)*.034,tb=$('.mid p').getBoundingClientRect(),hb=$('#top').getBoundingClientRect(),x0=tb.left-hb.left,x1=tb.right-hb.left,y0=tb.top-hb.top,y1=tb.bottom-hb.top;for(const s of spots){const a=s.a+t,x=Math.sin(a),d=Math.cos(a);if(d<-.15)continue;const far=1/(d*.75+.42),px=W/2+x*far*W*.42,py=H*.42+s.f*far*H*.46,k=z*s.s*far*.8;
+    B.save();B.translate(px,py);B.rotate(x*s.f*.7);B.transform(1,x*s.f*.35,0,1,0,0);const gap=Math.hypot(Math.max(0,x0-px,px-x1),Math.max(0,y0-py,py-y1))/k;B.globalAlpha=Math.max(0,Math.min(1,gap*1.2-1.3))*(th=='dark'?.16+party*.34:th=='white'&&s.c==3?.9:.62)*Math.min(1,(d+.15)*3);B.fillStyle=COL[th][s.c];B.fillRect(-k*(1-.35*Math.abs(x)),-k*.8,2*k*(1-.35*Math.abs(x)),1.6*k);B.restore()}};
+
+let T0=performance.now(),turn=0,clock=0;const frame=now=>{const dt=Math.min(.05,(now-T0)/1000);T0=now;
+  if(seen){clock+=dt;party=Math.max(0,party-dt/5);const p=Math.min(1,party*2.2);turn+=dt*(.09+p*.9);eye=eye.map((x,i)=>x+(aim[i]-x)*.06);
+    const h=$('#top'),W=h.clientWidth,H=h.clientHeight;spotsDraw(turn,W,H,Math.min(devicePixelRatio,1.5));
+    if(live&&R.dataset.theme=='dark'){const q=Math.min(devicePixelRatio,2),w=Math.round(W*q),g=Math.round(H*q);if(cv.width!=w||cv.height!=g){cv.width=w;cv.height=g;gl.viewport(0,0,w,g)}
+      const r=W/H/(16/9),sx=Math.min(1,r),sy=Math.min(1,1/r);gl.uniform4f(U.s,sx,sy,(1-sx)*.5,(1-sy)*.4);gl.uniform2f(U.m,eye[0],eye[1]);gl.uniform1f(U.t,clock);gl.uniform1f(U.p,p);gl.drawArrays(gl.TRIANGLES,0,3)}
+    $('#bird').style.transform=`translate(${eye[0]*-14}px,${eye[1]*-9}px)`}
+  requestAnimationFrame(frame)};
+if(still)new ResizeObserver(()=>spotsDraw(.4,$('#top').clientWidth,$('#top').clientHeight,1)).observe($('#top'));else requestAnimationFrame(frame);
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe($('#top'));
+addEventListener('pointermove',e=>{if(e.pointerType=='mouse')aim=[e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1]});
+
+/* ---------- голубь: курлычет и включает диско */
+let coo;$('#bird').onclick=()=>{party=1;coo=coo||new Audio('img/coo.mp3');coo.currentTime=0;coo.volume=.6;coo.play().catch(()=>{});const b=$('#bird');b.classList.remove('go');void b.offsetWidth;b.classList.add('go')};
+
+/* ---------- темы */
+const spare=['img/logo.webp','img/logo-bw.webp'].map(s=>{const i=new Image;i.src=s;i.decode().catch(()=>{});return i});
+let goal=R.dataset.theme;const theme=(v,quick)=>{if(!COL[v]||v==goal&&v==R.dataset.theme)return;goal=v;const set=()=>{if(goal!=v)return;R.dataset.theme=v;keep('theme',v);paint();if(still)spotsDraw(.4,$('#top').clientWidth,$('#top').clientHeight,1)};
+  const im=new Image;im.src=v=='white'?'img/logo-bw.webp':'img/logo.webp';im.decode().catch(()=>{}).then(()=>{if(goal!=v||v==R.dataset.theme)return;
+    if(quick||still||!document.startViewTransition)return set();const x=document.startViewTransition(set);x.ready.catch(()=>{});x.finished.catch(()=>{})})};
+$('#themes').onclick=e=>{const b=e.target.closest('button');if(b)theme(b.dataset.v)};
+// вернулись кнопкой «Назад» или сменили тему в соседней вкладке
+addEventListener('pageshow',e=>{if(e.persisted){theme(had('theme')||'dark',true);const l=had('lang');if(l&&l!=L)lang(l)}});
+addEventListener('storage',e=>{if(e.key=='theme'&&e.newValue)theme(e.newValue,true)});
+// видеокарта сбросила картинку: показываем обычное фото двора
+cv.addEventListener('webglcontextlost',()=>{live=false;cv.style.display='none'});
+
+const want=new URLSearchParams(location.search).get('lang')||had('lang')||(/^(ru|be|uk|kk)/i.test(navigator.language)?'ru':'en');lang(want=='en'?'en':'ru');
+}
+</script>
+</body>
+</html>

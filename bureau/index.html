@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Бюро разрушений</title>
+<meta name="description" content="Игра про снос домов на Unreal Engine 5.9. Демо скоро, выход Q1 2027.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Бюро разрушений / Demolition Bureau">
+<meta property="og:description" content="Игра про снос домов. Демо скоро, выход Q1 2027.">
+<meta property="og:url" content="https://discosamovar.com/bureau/">
+<meta property="og:image" content="https://discosamovar.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://discosamovar.com/bureau/">
+<link rel="icon" href="../img/icon.png">
+<script>try{document.documentElement.dataset.theme=localStorage.theme||'dark'}catch{}</script>
+<style>
+@font-face{font-family:Tektur;src:url(../font/tektur.ttf);font-weight:400 900;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:Fira;src:url(../font/fira.ttf);font-weight:600;font-display:swap}
+:root{--bg:#f4e8d6;--bg0:#f4e8d600;--ink:#18211e;--red:#c42d1c;color-scheme:light}
+[data-theme=white]{--bg:#fff;--bg0:#fff0;--ink:#111;--red:#d3200f}
+[data-theme=dark]{--bg:#0d1412;--bg0:#0d141200;--ink:#fbeed3;--red:#cf331f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 clamp(18px,1.3vw,24px)/1.45 Fira,"Arial Narrow",Arial,sans-serif;overflow-x:clip;--gap:max(5vw,18px)}
+h1,p{margin:0}img{display:block}a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #ff9d2e;outline-offset:3px}
+
+#top{position:relative;height:100svh;min-height:620px;overflow:hidden;isolation:isolate}
+.pic,#gl,#fx{position:absolute;inset:0;width:100%;height:100%}
+.pic{object-fit:cover;object-position:70% 50%}
+#fx{z-index:2;pointer-events:none}
+#wash{position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0,var(--bg) 12%,var(--bg0) 56%)}
+nav{position:absolute;z-index:5;top:20px;left:var(--gap);right:var(--gap);display:flex;justify-content:flex-end;gap:20px}
+nav a{margin-right:auto;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px 0 8px;border-radius:30px;background:var(--bg);box-shadow:0 2px 12px #0003;text-decoration:none;font:700 16px Tektur,sans-serif}nav a img{height:40px;width:auto}
+nav div{display:flex;gap:2px;padding:4px;border-radius:30px;background:var(--bg);box-shadow:0 2px 12px #0003}
+nav button{width:44px;height:44px;border:0;border-radius:50%;background:none;font:700 16px Tektur,sans-serif;display:grid;place-items:center}
+nav [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+nav i{width:22px;height:22px;border-radius:50%;border:2px solid #777}
+.hero{position:absolute;z-index:3;left:var(--gap);top:50%;transform:translateY(-50%);width:min(40vw,640px)}
+.hero p{text-wrap:balance}
+.hero>*+*{margin-top:clamp(18px,2vw,32px)}
+#title{width:100%;height:auto}
+.when{font:800 clamp(20px,1.9vw,34px)/1.15 Tektur,Impact,sans-serif}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 1.4em;border:0;border-radius:8px;background:var(--red);color:#fff;font:800 clamp(18px,1.35vw,24px)/1.1 Tektur,Impact,sans-serif;text-decoration:none}
+.btn:hover{filter:brightness(.88)}
+.btn.b{background:var(--ink);color:var(--bg)}
+#say{min-height:1.5em}
+
+/* галерея: экран и лента, как в магазине игр */
+#media{padding:clamp(36px,5vw,80px) var(--gap) 0}
+#media[hidden]{display:none}
+#stage{position:relative;aspect-ratio:16/9;width:100%;max-width:calc(68svh*16/9);margin:0 auto;border-radius:12px;overflow:hidden;background:#000}
+#stage>*{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#000}
+#stage img{width:100%;height:100%;object-fit:contain}
+#stage .play{position:absolute;inset:0;margin:auto;width:clamp(76px,8vw,130px);height:clamp(76px,8vw,130px);border-radius:50%;background:var(--red);display:grid;place-items:center;transition:transform .15s}
+#stage button:hover .play{transform:scale(1.08)}
+.play svg{width:42%;margin-left:8%}
+#cap{text-align:center;margin:14px auto;min-height:1.5em}
+#strip{display:flex;gap:12px;overflow-x:auto;padding:4px 4px 14px;justify-content:safe center;scroll-snap-type:x proximity}
+#strip button{position:relative;flex:none;width:clamp(132px,13vw,230px);aspect-ratio:16/9;padding:0;border:0;border-radius:8px;overflow:hidden;background:#000;opacity:.6;scroll-snap-align:center}
+#strip button:hover{opacity:.9}
+#strip [aria-pressed=true]{opacity:1;box-shadow:0 0 0 4px var(--red)}
+#strip img{width:100%;height:100%;object-fit:cover}
+#strip svg{position:absolute;inset:0;margin:auto;width:32px;height:32px;filter:drop-shadow(0 0 5px #000)}
+#big{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#000}
+#big::backdrop{background:#000}
+#big img{width:100%;height:100%;object-fit:contain}
+#big button{position:absolute;top:16px;right:16px;width:56px;height:56px;border:0;border-radius:50%;background:#000a;color:#fff;font:700 26px/1 Arial,sans-serif}
+
+/* наука: живой чертёж и карточки */
+#tech{padding:clamp(36px,5vw,80px) var(--gap) 0;display:grid;gap:clamp(24px,3vw,44px)}
+#tech .big{margin:0}
+#plan{background:#12395a;color:#e6f1fa;border-radius:12px;padding:clamp(16px,2.4vw,36px);background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:28px 28px}
+#plan svg{display:block;width:100%;height:auto;overflow:hidden}
+#plan svg *{vector-effect:non-scaling-stroke}
+#plan label{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:18px}
+#plan input{flex:1 1 240px;height:32px;accent-color:#ff5a3c;cursor:pointer}
+#kg{font:800 clamp(20px,1.6vw,28px)/1.1 Tektur,Impact,sans-serif;min-width:9.5em}
+#nums{margin:12px 0 0;min-height:1.4em}
+#tech small{font-size:.86em;opacity:.8}
+
+footer{padding:clamp(36px,5vw,80px) var(--gap);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,4vw,60px) 60px;align-items:end}
+.big{grid-column:1/-1;font:800 clamp(28px,4.1vw,76px)/1.08 Tektur,Impact,sans-serif;text-wrap:balance}
+dl{grid-column:1/-1;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px)}dl div{border-top:4px solid var(--red);padding-top:14px}dt{font:800 clamp(20px,1.6vw,28px)/1.1 Tektur,Impact,sans-serif;margin-bottom:.4em}dd{margin:0}
+.who{display:flex;align-items:center;gap:22px}.who img{width:clamp(84px,8vw,130px);height:auto}
+.ue{display:flex;align-items:center;gap:14px}.ue svg{width:52px;height:52px;flex:none}
+
+@media(max-width:820px),(max-aspect-ratio:1/1){
+  #top{height:auto;min-height:100svh;padding:88px var(--gap) max(52svh,80vw)}
+  .pic,#gl{top:auto;bottom:0;height:max(56svh,84vw)}
+  #wash{top:auto;bottom:0;height:calc(max(56svh,84vw) + 3px);background:linear-gradient(var(--bg) 4px,var(--bg0) 34%)}
+  .hero{position:relative;left:0;top:0;transform:none;width:auto;max-width:760px}
+  #title{max-width:min(100%,680px)}
+  footer,dl{grid-template-columns:minmax(0,1fr)}#nums{min-height:4.2em}
+}
+@media(max-width:560px){nav a span{display:none}nav a{padding:0 12px}nav{gap:8px!important}}
+@media(max-width:460px){.acts .btn{width:100%}}
+</style>
+</head>
+<body>
+<section id="top">
+  <img class="pic" id="pic" alt="">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="wash"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <nav>
+    <a href="../" aria-label="Disco Samovar"><img src="../img/pigeon.webp" width="484" height="640" alt=""><span>Disco Samovar</span></a>
+    <div id="themes"><button data-v="white" title="Белая" aria-label="Белая тема"><i style="background:#fff"></i></button><button data-v="light" title="Светлая" aria-label="Светлая тема"><i style="background:#ecd2ae"></i></button><button data-v="dark" title="Тёмная" aria-label="Тёмная тема"><i style="background:#14211d"></i></button></div>
+    <div id="langs"><button data-v="ru" aria-label="Русский">Ру</button><button data-v="en" aria-label="English">En</button></div>
+  </nav>
+  <div class="hero">
+    <h1><img id="title" width="1120" height="440" alt="Бюро разрушений"></h1>
+    <p data-t="line">Игра про снос домов. Заказчики странные, физика честная, корова не гибнет.</p>
+    <p class="when" data-t="when">Демо скоро. Выход Q1 2027</p>
+    <div class="acts"><button class="btn" id="boom" data-t="boom">Снести этот сайт</button><a class="btn b" href="https://boosty.to/perseval" data-t="help">Поддержать на Boosty</a></div>
+    <p id="say" aria-live="polite"></p>
+  </div>
+</section>
+<section id="media" hidden aria-label="Видео и кадры">
+  <div id="stage"></div>
+  <p id="cap" aria-live="polite"></p>
+  <div id="strip"></div>
+</section>
+<dialog id="big"><img alt=""><button aria-label="Закрыть">✕</button></dialog>
+<section id="tech">
+  <h2 class="big" data-t="t0">Всё по науке. Кроме утки.</h2>
+  <div id="plan">
+    <svg viewBox="-9 -25 85 27" role="img" aria-labelledby="nums"></svg>
+    <label><span id="kg"></span><input id="mass" type="range" min="0" max="100" value="65"></label>
+    <p id="nums"></p>
+  </div>
+  <dl>
+    <div><dt data-t="t1">Unreal Engine 5.9</dt><dd data-t="t2">Nanite и Lumen. На видеокартах NVIDIA RTX свет считает трассировка путей, а кадр собирает DLSS с Ray Reconstruction.</dd></div>
+    <div><dt data-t="t3">Взрыв по формулам</dt><dd data-t="t4">Давление волны считается по формуле Кинни и Грэма, огненный шар по массе заряда. Волна огибает дома, слабеет за углом и отражается от стен.</dd></div>
+    <div><dt data-t="t5">Огонь и дым</dt><dd data-t="t6">Газ рассчитывает видеокарта, до 3,5 миллиона ячеек у дома. Стены держат дым, проломы его выпускают, ветер сносит.</dd></div>
+    <div><dt data-t="t7">Дома по чертежам</dt><dd data-t="t8">Двухэтажка по чертежу серии 201, пятиэтажка по планировке серии 1-464: с несущими стенами, лестницами и комнатами.</dd></div>
+    <div><dt data-t="t9">Обвал</dt><dd data-t="t10">Игра знает, что на чём держится. Упавшие этажи давят нижние по схеме из работ Зденека Бажанта о прогрессирующем обрушении.</dd></div>
+    <div><dt data-t="t11">Античность без раствора</dt><dd data-t="t12">Камни держатся весом и трением, арки распирают опоры. Образцы: Мезон Карре, Пон-дю-Гар и дома Остии.</dd></div>
+  </dl>
+  <small data-t="t13">Это игра, а не инженерный расчёт: запас прочности домов подобран так, чтобы сносить было интересно.</small>
+</section>
+<footer>
+  <p class="big" data-t="big">Заряды, трос, пила, танк, резиновая уточка и кит с неба.</p>
+  <dl>
+    <div><dt data-t="o1">Как играть</dt><dd data-t="o2">Заказчик, бюджет и список того, что трогать нельзя. Ставите заряды, жмёте пуск, дальше дом решает сам.</dd></div>
+    <div><dt data-t="o3">Физика</dt><dd data-t="o4">Записанных анимаций нет: у каждого дома стены, мебель и расчёт нагрузок. Пятиэтажка разваливается примерно на 3700 кусков.</dd></div>
+    <div><dt data-t="o5">Погода</dt><dd data-t="o6">Мороз, ветер, дождь и ураган меняют, как упадёт дом.</dd></div>
+    <div><dt data-t="o7">Где</dt><dd data-t="o8">Панельный двор и античность. Новые эпохи, здания и заказы будут приходить в обновлениях.</dd></div>
+    <div><dt data-t="o9">Не трогать</dt><dd data-t="o10">Гараж, соседские окна, корову.</dd></div>
+    <div><dt data-t="o11">Платформа</dt><dd data-t="o12">PC, русский и английский языки. Издателям: <a href="../#pub">контакты</a>.</dd></div>
+  </dl>
+  <div class="who"><img src="../img/pigeon.webp" width="484" height="640" alt=""><p><span data-t="who">Disco Samovar: один человек и голубь.</span><br><a href="mailto:hello@discosamovar.com">hello@discosamovar.com</a><br><a href="https://www.youtube.com/@perseval_BLR">YouTube</a></p></div>
+  <div class="ue"><svg viewBox="0 0 39 39" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M31.0884 22.2227C30.7496 23.7689 29.3052 28.0056 24.5705 30.2717L22.5739 28.0535L19.2209 31.3946C17.281 31.4041 12.9297 30.6555 9.88172 26.5061C9.88172 26.5061 10.5183 26.6651 10.9692 26.6735C11.4973 26.6831 12.0712 26.4906 12.0712 25.6092V16.9157C12.1279 16.1935 11.4274 15.2177 10.2555 15.4832C8.75924 15.8228 7.60179 19.525 7.60179 19.525C7.60661 15.0646 9.93598 12.0189 11.7095 10.505C13.9244 8.61325 16.0801 7.98785 17.7331 7.72955C16.1006 8.65272 15.1819 10.1594 15.1819 11.421C15.1819 13.4491 16.4165 13.2087 16.7818 12.9098V24.6418C16.7818 24.6418 16.8541 24.8308 17.0254 25.0556C17.2713 25.3796 17.7222 25.7755 18.4529 25.7755C19.6899 25.7755 21.2934 24.3764 21.2934 24.3764V14.8769C21.2934 13.9107 20.558 12.7436 19.8237 12.343C19.8237 12.343 21.1849 12.1002 22.2375 12.9014C22.4654 12.6276 22.6788 12.398 22.8656 12.215C25.3132 9.82939 27.622 9.15376 29.5451 8.81056H29.5475C29.5475 8.81056 26.0474 11.5358 26.0474 15.1914C26.0474 17.9106 26.1186 24.5426 26.1186 24.5426C27.4159 25.7874 29.345 23.9925 31.0884 22.2227Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M19.5006 0C8.7303 0 0 8.73058 0 19.5C0 30.2694 8.7303 39 19.5006 39C30.2709 39 39.0012 30.2694 39.0012 19.5C39.0012 8.73058 30.2697 0 19.5006 0ZM19.5006 0.858588C24.48 0.858588 29.1617 2.79818 32.6822 6.31864C36.2028 9.83909 38.1427 14.5207 38.1427 19.5C38.1427 24.4793 36.204 29.1609 32.6822 32.6814C29.1617 36.2018 24.48 38.1414 19.5006 38.1414C14.5212 38.1414 9.83952 36.2018 6.31895 32.6814C2.79717 29.1609 0.858441 24.4793 0.858441 19.5C0.858441 14.5207 2.79717 9.83909 6.31895 6.31864C9.83952 2.79699 14.5212 0.858588 19.5006 0.858588Z" fill="currentColor"/></svg><p data-t="ue">Сделано на Unreal Engine 5.9</p></div>
+</footer>
+
+<script src="../media.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),R=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const keep=(k,v)=>{try{localStorage[k]=v}catch{}},had=k=>{try{return localStorage[k]}catch{}};
+const BIG=innerWidth*devicePixelRatio>1400?'':'-s',ORDER=['light','dark','white'],SCENE={white:'cow',light:'tower',dark:'desk'},img={};
+const load=t=>img[t]||(img[t]=['','-depth'].map(x=>{const i=new Image;i.src=`../img/${SCENE[t]}${x||BIG}.webp`;return i}));
+const ready=t=>Promise.all(load(t).map(i=>i.decode()));
+
+/* ---------- язык */
+const EN={t0:'All by the science. Except the duck.',t1:'Unreal Engine 5.9',t2:'Nanite and Lumen. On NVIDIA RTX cards the light is path traced and DLSS with Ray Reconstruction puts the frame together.',t3:'Blasts by formula',t4:'Wave pressure follows the Kinney and Graham formula, the fireball follows the mass of the charge. The wave bends around houses, weakens behind corners and bounces off walls.',t5:'Fire and smoke',t6:'The graphics card simulates the gas, up to 3.5 million cells around the house. Walls hold the smoke, holes let it out, wind carries it away.',t7:'Houses from drawings',t8:'The two-storey house follows a drawing of the Soviet 201 series, the five-storey block follows the 1-464 series layout: load-bearing walls, stairs and rooms included.',t9:'Collapse',t10:'The game knows what rests on what. Falling floors crush the ones below, following Zdeněk Bažant’s work on progressive collapse.',t11:'Antiquity without mortar',t12:'Stones hold by weight and friction, arches push on their piers. Models: the Maison Carrée, the Pont du Gard and the houses of Ostia.',t13:'This is a game, not an engineering tool: the strength of the houses is tuned to make demolition fun.',o1:'How to play',o2:'A client, a budget and a list of things you must not touch. Place the charges, press the button, and the house decides the rest.',o3:'Physics',o4:'No recorded animations: every house has walls, furniture and a load model. A five-storey block breaks into about 3,700 pieces.',o5:'Weather',o6:'Frost, wind, rain and hurricanes change how a house falls.',o7:'Where',o8:'A panel-block yard and antiquity. New eras, buildings and orders will come in updates.',o9:'Do not touch',o10:'The garage, the neighbours’ windows, the cow.',o11:'Platform',o12:'PC, English and Russian. Publishers: <a href="../#pub">contacts</a>.',line:'A game about knocking houses down. Odd clients, honest physics, the cow never dies.',when:'Demo soon. Release Q1 2027',boom:'Demolish this site',help:'Support on Boosty',big:'Charges, a winch, a saw, a tank, a rubber duck and a whale from the sky.',who:'Disco Samovar: one person and a pigeon.',ue:'Made with Unreal Engine 5.9'};
+const SAY={ru:['Снесено. Под ним был ещё один.','Соседи интересуются, когда мы закончим.','Гараж цел. Мы проверили.','Голубь считает, что вы увлеклись.','Корова довольна.'],en:['Demolished. There was another one underneath.','The neighbours ask when we will be done.','The garage is intact. We checked.','The pigeon thinks you are enjoying this too much.','The cow approves.']};
+const T=[...document.querySelectorAll('[data-t]')],RU=T.map(e=>e.innerHTML);let L='ru',n=0;
+const paint=()=>{const th=R.dataset.theme;$('#title').src=`../img/title-${L}-${th=='dark'?'light':'dark'}.webp`;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==th||b.dataset.v==L))};
+const lang=l=>{L=l;R.lang=l;T.forEach((e,i)=>e.innerHTML=l=='en'?EN[e.dataset.t]:RU[i]);document.title=$('#title').alt=l=='en'?'Demolition Bureau':'Бюро разрушений';if(n)$('#say').textContent=SAY[l][(n-1)%5];paint();names();wave()};
+$('#langs').onclick=e=>{const b=e.target.closest('button');if(b){lang(b.dataset.v);keep('lang',L)}};
+
+/* ---------- объём: ближнее едет за мышью сильнее дальнего */
+const cv=$('#gl'),pic=$('#pic');let gl,uM,uS,e=[0,0],g=[0,0],run=0,on=false;
+const flat=still||!matchMedia('(hover:hover)').matches;
+if(!flat)try{gl=cv.getContext('webgl',{alpha:false});const P=gl.createProgram();
+  for(const[k,s]of[[gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0,1);}'],[gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D bg,dm;uniform vec2 m;uniform vec4 s;float D(vec2 p){return texture2D(dm,p).r;}
+    void main(){vec2 amp=m*vec2(.0165),u=.5+(s.zw+v*s.xy-.5)*.962,p=u;float d=1.,pd=1.;
+    for(int i=0;i<40;i++){p=u+amp*(d-.56);if(D(p)>=d)break;pd=d;d-=.025;}
+    float a=d,b=pd;for(int i=0;i<5;i++){float c=(a+b)*.5;p=u+amp*(c-.56);if(D(p)>=c)a=c;else b=c;}
+    gl_FragColor=vec4(texture2D(bg,u+amp*(a-.56)).rgb,1.);}`]]){const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);gl.attachShader(P,o)}
+  gl.linkProgram(P);gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(P,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  for(const i of[0,1]){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[k,x]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,x)}
+  const U=x=>gl.getUniformLocation(P,x);gl.uniform1i(U('bg'),0);gl.uniform1i(U('dm'),1);uM=U('m');uS=U('s')}catch{gl=null}
+const POS=.7,cover=(w,h)=>{const r=w/h/(16/9),x=Math.min(1,r),y=Math.min(1,1/r);return[x,y,(1-x)*POS,(1-y)*.5]};
+const draw=()=>{run=0;if(!on)return;const w=cv.clientWidth,h=cv.clientHeight,q=Math.min(devicePixelRatio,2),W=Math.round(w*q),H=Math.round(h*q);if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H;gl.viewport(0,0,W,H)}
+  e=e.map((x,i)=>x+(g[i]-x)*.08);gl.uniform4f(uS,...cover(w,h));gl.uniform2f(uM,e[0],e[1]);gl.drawArrays(gl.TRIANGLES,0,3);if(Math.hypot(g[0]-e[0],g[1]-e[1])>.002)run=requestAnimationFrame(draw)};
+const go=()=>{run=run||requestAnimationFrame(draw)};
+const show=t=>{pic.src=load(t)[0].src;if(!gl){cv.style.display='none';return}
+  try{load(t).forEach((im,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im)});on=true;draw()}catch{gl=null;cv.style.display='none'}};
+addEventListener('pointermove',v=>{g=[v.clientX/innerWidth*2-1,v.clientY/innerHeight*2-1];go()});
+new ResizeObserver(go).observe(cv);
+
+/* ---------- снос: старая сцена раскалывается, за ней стоит новая тема */
+const fx=$('#fx'),top_=$('#top');let raf=0,turn=0;
+const swap=async(t,from)=>{
+  const my=++turn;if(!SCENE[t]||t==R.dataset.theme)return;   // новое нажатие отменяет ожидание прежнего
+  const late=await Promise.race([ready(t).then(()=>0,()=>0),new Promise(z=>setTimeout(z,from==$('#boom')?3000:300,1))]);
+  if(my!=turn)return;cancelAnimationFrame(raf);
+  if(late){fx.width=fx.width;R.dataset.theme=t;keep('theme',t);paint();ready(t).then(()=>{if(R.dataset.theme==t)show(t)},()=>{});return}   // картинка ещё едет: цвета сразу, она догонит
+  const old=img[R.dataset.theme][0],css=getComputedStyle(R),bg=css.getPropertyValue('--bg').trim(),bg0=css.getPropertyValue('--bg0').trim(),wash=getComputedStyle($('#wash')).backgroundImage!='none';
+  const box=top_.getBoundingClientRect(),W=box.width,H=box.height,q=Math.min(devicePixelRatio,1.5),c=fx.getContext('2d');
+  const f=(from||$('#boom')).getBoundingClientRect(),bx=f.left+f.width/2-box.left,by=f.top+f.height/2-box.top;
+  const r=pic.getBoundingClientRect(),px=r.left-box.left,py=r.top-box.top,s=cover(r.width,r.height),iw=r.width/s[0],ih=r.height/s[1],ix=px-iw*s[2],iy=py-ih*s[3];
+  // снимок старого экрана: из него и делаются куски
+  const shot=document.createElement('canvas');shot.width=W*q;shot.height=H*q;const o=shot.getContext('2d');o.scale(q,q);o.fillStyle=bg;o.fillRect(0,0,W,H);
+  o.save();o.beginPath();o.rect(px,py,r.width,r.height);o.clip();const z=.019;o.drawImage(old,ix-iw*z,iy-ih*z,iw*(1+2*z),ih*(1+2*z));o.restore();
+  if(wash){const tall=py>1,l=tall?o.createLinearGradient(0,py,0,py+r.height):o.createLinearGradient(0,0,W,0);l.addColorStop(0,bg);if(!tall)l.addColorStop(.12,bg);l.addColorStop(tall?.34:.56,bg0);o.fillStyle=l;o.fillRect(0,py,W,r.height)}
+  R.dataset.theme=t;keep('theme',t);show(t);paint();n++;$('#say').textContent=SAY[L][(n-1)%5];
+  if(still||!from)return;
+  fx.width=W*q;fx.height=H*q;
+  // надписи подпрыгивают от взрыва, улетают и приземляются обратно
+  document.querySelectorAll('.acts>*').forEach(x=>{x.getAnimations().forEach(y=>y.cancel());x.animate([{transform:'none'},{transform:`translateY(-26px) rotate(${Math.random()*8-4}deg)`,offset:.3,easing:'ease-in'},{transform:'none',offset:.7},{transform:'translateY(-7px)',offset:.84},{transform:'none'}],{duration:620})});   // кнопки только подпрыгивают, чтобы их можно было нажать
+  document.querySelectorAll('.hero>*:not(.acts)').forEach((x,i)=>{const k=Math.random()-.5;x.getAnimations().forEach(y=>y.cancel());x.animate([{transform:'none',easing:'cubic-bezier(.3,0,.7,.4)'},{transform:`translate(${k*120}px,-40px) rotate(${k*14}deg)`,offset:.1,easing:'cubic-bezier(.5,0,1,.6)'},{transform:`translate(${k*300}px,${H}px) rotate(${k*70}deg)`,offset:.42},{transform:`translateY(${-H}px)`,offset:.421,easing:'cubic-bezier(.4,0,1,.7)'},{transform:'none',offset:.8,easing:'ease-out'},{transform:'translateY(-14px)',offset:.88,easing:'ease-in'},{transform:'none'}],{duration:1900,delay:i*45})});
+  const nx=Math.max(6,Math.round(W/105)),ny=Math.max(6,Math.round(H/95)),pt=[],bits=[];
+  for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++)pt.push([W*i/nx+(i%nx?(Math.random()-.5)*W/nx*.8:0),H*j/ny+(j%ny?(Math.random()-.5)*H/ny*.8:0)]);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,m=[pt[a],pt[a+1],pt[a+nx+2],pt[a+nx+1]];
+    for(const v of Math.random()<.5?[m]:[[m[0],m[1],m[2]],[m[0],m[2],m[3]]]){const cx=v.reduce((x,p)=>x+p[0],0)/v.length,cy=v.reduce((x,p)=>x+p[1],0)/v.length,dx=cx-bx,dy=cy-by,l=Math.hypot(dx,dy)||1,k=6e4/(l+120);
+      const X=v.map(p=>p[0]),Y=v.map(p=>p[1]),l0=Math.max(0,Math.min(...X)),u=Math.max(0,Math.min(...Y));
+      bits.push({v,cx,cy,l:l0,u,W:Math.min(W,Math.max(...X))-l0,H:Math.min(H,Math.max(...Y))-u,x:0,y:0,a:0,vx:dx/l*k+(Math.random()-.5)*90,vy:dy/l*k-110-Math.random()*170,w:(Math.random()-.5)*4,t:l/1700})}}
+  const dust=Array.from({length:80},()=>({x:bx,y:by,vx:(Math.random()-.5)*1300,vy:(Math.random()-.75)*900,r:14+Math.random()*54}));
+  let last=performance.now(),T0=0;const end=last+4500;
+  const step=now=>{const dt=Math.min(.033,(now-last)/1000);last=now;T0+=dt;let live=0;const sh=Math.max(0,1-T0*2.2)*12;
+    c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,fx.width,fx.height);c.setTransform(q,0,0,q,(Math.random()-.5)*sh*q,(Math.random()-.5)*sh*q);
+    for(const b of bits){if(T0>b.t){b.vy+=2000*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.w*dt}if(b.cy+b.y>H+170)continue;live++;
+      c.save();c.translate(b.cx+b.x,b.cy+b.y);c.rotate(b.a);c.beginPath();b.v.forEach((p,i)=>c[i?'lineTo':'moveTo'](p[0]-b.cx,p[1]-b.cy));c.closePath();
+      if(T0>b.t){c.save();c.translate(4,6);c.fillStyle='#0006';c.fill();c.restore()}
+      c.clip();c.drawImage(shot,b.l*q,b.u*q,b.W*q,b.H*q,b.l-b.cx,b.u-b.cy,b.W,b.H);c.restore()}
+    for(const d of dust){d.vx*=.965;d.vy=d.vy*.965-14*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;const A=.34-T0*.22;if(A>0){live++;c.fillStyle=`rgba(176,160,144,${A})`;c.beginPath();c.arc(d.x,d.y,d.r*(1+T0*1.6),0,7);c.fill()}}
+    if(T0<.13){c.fillStyle=`rgba(255,240,205,${.9-T0*6})`;c.fillRect(-20,-20,W+40,H+40)}
+    if(live&&now<end)raf=requestAnimationFrame(step);else{c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,fx.width,fx.height)}};
+  raf=requestAnimationFrame(step)};
+$('#themes').onclick=v=>{const b=v.target.closest('button');if(b)swap(b.dataset.v,b)};
+$('#boom').onclick=()=>swap(ORDER[(ORDER.indexOf(R.dataset.theme)+1)%3],$('#boom'));
+
+addEventListener('pageshow',e=>{if(e.persisted){swap(had('theme')||'dark');const l=had('lang');if(l&&l!=L)lang(l)}});
+addEventListener('storage',e=>{if(e.key=='theme'&&e.newValue)swap(e.newValue)});
+cv.addEventListener('webglcontextlost',()=>{gl=null;on=false;cv.style.display='none'});
+
+/* ---------- живой чертёж: те же формулы, что в игре (огненный шар 3,23·M^⅓ м и 0,2·M^0,35 с, стёкла 6,9 кПа) */
+const wave=()=>{const M0=.5*100**($('#mass').value/100),M=M0<10?Math.round(M0*2)/2:Math.round(M0),k=Math.cbrt(M),D=3.23*k,T=.2*M**.35,G=16.4*k,en=L=='en';
+  const f=(x,d=0)=>x.toLocaleString(en?'en':'ru',{maximumFractionDigits:d,minimumFractionDigits:0}),ln='fill="none" stroke="#e6f1fa" stroke-width="1.5"';let s=`<path d="M-9 0H76" ${ln}/>`,all=0,out=0;
+  const house=(x,w,n,cols)=>{const st=2.7,cw=w/cols;s+=`<rect x="${x}" y="${-n*st-.8}" width="${w}" height="${n*st+.8}" ${ln} style="fill:#0d2c47"/>`;for(let j=0;j<n;j++)for(let i=0;i<cols;i++){const wx=x+cw*(i+.5),wy=-(j+.55)*st,b=Math.hypot(wx,wy)<G;all++;out+=b;s+=b?`<path d="M${wx-.65} ${wy-.7}l1.3 1.4m0-1.4l-1.3 1.4" fill="none" stroke="#ff7a5c" stroke-width="1.5"/>`:`<rect x="${wx-.65}" y="${wy-.7}" width="1.3" height="1.4" fill="#ffd27a"/>`}};
+  house(13,21,5,7);house(52,18,2,6);
+  s+=`<path d="M${-G} 0A${G} ${G} 0 0 1 ${G} 0" fill="#ff5a3c14" stroke="#ff7a5c" stroke-width="2.5" stroke-dasharray="9 7"/><path d="M${-D/2} 0A${D/2} ${D/2} 0 0 1 ${D/2} 0Z" fill="#ffb01f" stroke="#ff5a3c" stroke-width="2"/>`;
+  $('#plan svg').innerHTML=s;const t=en?`${f(M,1)} kg of TNT`:`${f(M,1)} кг тротила`;$('#kg').textContent=t;$('#mass').setAttribute('aria-label',en?'Charge mass':'Масса заряда');$('#mass').setAttribute('aria-valuetext',t);
+  $('#nums').textContent=en?`Fireball ${f(D,1)} m, burns for ${f(T,2)} s. Glass breaks up to ${f(G)} m away: ${out} of ${all} windows gone.`:`Огненный шар ${f(D,1)} м, горит ${f(T,2)} с. Стёкла вылетают до ${f(G)} м: без стекла ${out} из ${all} окон.`};
+$('#mass').oninput=wave;
+
+/* ---------- галерея: список лежит в media.js */
+const LIST=typeof MEDIA=='undefined'?[]:MEDIA.bureau||[],TRI='<svg viewBox="0 0 10 10" fill="#fff" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg>';let at=0;
+const kind=u=>{let m;if(m=u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/))return{yt:m[1],src:`https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0`};if(m=u.match(/video(-?\d+)_(\d+)/))return{src:`https://vk.com/video_ext.php?oid=${m[1]}&id=${m[2]}&hd=2&autoplay=1`};return{file:u}};
+const el=(t,o={})=>Object.assign(document.createElement(t),o);
+const cover_=(it,big)=>{const i=el('img',{alt:''});if(it.shot){i.src=`shots/${it.shot}${big?'':'-s'}.webp`;return i}
+  const k=kind(it.video);if(it.poster)i.src=it.poster;else if(k.yt){const u=q=>`https://i.ytimg.com/vi/${k.yt}/${q}.jpg`;i.onload=()=>{if(i.naturalWidth<200&&!i.src.includes('/hq'))i.src=u('hqdefault')};i.onerror=()=>{if(!i.src.includes('/hq'))i.src=u('hqdefault')};i.src=u(big?'maxresdefault':'mqdefault')}return i};
+const name=it=>it[L]||it.ru||'';
+const stage=(n,move)=>{at=(n+LIST.length)%LIST.length;const it=LIST[at],b=el('button');b.setAttribute('aria-label',(it.video?(L=='en'?'Play: ':'Смотреть: '):'')+(name(it)||(L=='en'?'Open full screen':'На весь экран')));b.append(cover_(it,true));
+  if(it.video){const s=el('span',{className:'play'});s.innerHTML=TRI;b.append(s);b.onclick=()=>{const k=kind(it.video),v=k.file?el('video',{src:k.file,controls:true,autoplay:true,playsInline:true}):el('iframe',{src:k.src,allow:'autoplay; encrypted-media; fullscreen; picture-in-picture',allowFullscreen:true,title:name(it)||'video'});if(!k.file)v.referrerPolicy='strict-origin-when-cross-origin';$('#stage').replaceChildren(v)}}
+  else b.onclick=()=>{$('#big img').src=`shots/${it.shot}.webp`;$('#big').showModal()};
+  $('#stage').replaceChildren(b);caption();[...$('#strip').children].forEach((x,i)=>{x.setAttribute('aria-pressed',i==at);if(i==at&&move){const s=$('#strip');s.scrollTo({left:x.offsetLeft-s.offsetLeft-(s.clientWidth-x.clientWidth)/2,behavior:still?'auto':'smooth'})}})};
+const caption=()=>{const it=LIST[at],c=$('#cap');c.textContent=name(it);if(it.video&&/^https?:/.test(it.video)&&!kind(it.video).file){const vk=/vk/.test(it.video)&&!kind(it.video).yt,a=el('a',{href:it.video,target:'_blank',rel:'noopener',textContent:(L=='en'?'Open on ':'Открыть на ')+(vk?'VK':'YouTube')});c.append(c.textContent?' · ':'',a)}};
+const names=()=>{if(!LIST.length)return;[...$('#strip').children].forEach((x,i)=>x.setAttribute('aria-label',name(LIST[i])||`${i+1}`));caption()};
+if(LIST.length){$('#media').hidden=false;$('#strip').append(...LIST.map((it,i)=>{const b=el('button');const m=cover_(it);m.loading='lazy';b.append(m);if(it.video)b.insertAdjacentHTML('beforeend',TRI);b.onclick=()=>stage(i,true);return b}));if(LIST.length<2)$('#strip').style.display='none';stage(0);
+  $('#big').onclick=()=>$('#big').close();
+  addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;if($('#big').open){let i=at;do i=(i+d+LIST.length)%LIST.length;while(!LIST[i].shot);stage(i,true);$('#big img').src=`shots/${LIST[i].shot}.webp`}else if($('#media').contains(document.activeElement))stage(at+d,true)})}
+
+/* ---------- старт */
+if(!SCENE[R.dataset.theme])R.dataset.theme='dark';
+const want=new URLSearchParams(location.search).get('lang')||had('lang')||(/^(ru|be|uk|kk)/i.test(navigator.language)?'ru':'en');lang(want=='en'?'en':'ru');
+const first=R.dataset.theme;pic.src=load(first)[0].src;ready(first).then(()=>{if(R.dataset.theme==first)show(first);ORDER.forEach(t=>ready(t).catch(()=>{}))}).catch(()=>{});
+}
+</script>
+</body>
+</html>
