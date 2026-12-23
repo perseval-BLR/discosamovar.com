@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Снесено. Disco Samovar</title>
+<link rel="icon" href="/img/icon.png">
+<script>try{const t=localStorage.theme;if(['white','light','dark'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
+<style>
+@font-face{font-family:Tektur;src:url(/font/tektur.ttf);font-weight:400 900;font-display:swap}
+@font-face{font-family:Fira;src:url(/font/fira.ttf);font-display:swap}
+:root{--bg:#0b1016;--ink:#fbeed6}
+[data-theme=light]{--bg:#f8ecd9;--ink:#17242b}
+[data-theme=white]{--bg:#fff;--ink:#111}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:600 clamp(17px,1.4vw,24px)/1.45 Fira,Arial,sans-serif;padding:32px}
+main{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(24px,5vw,80px)}
+img{width:clamp(170px,24vw,380px);height:auto}
+div{max-width:620px}
+h1{font:800 clamp(38px,6vw,96px)/1 Tektur,Impact,sans-serif;margin:0 0 .35em}
+p{margin:0 0 1.4em}
+a{display:inline-block;padding:.75em 1.3em;border-radius:8px;background:#ffb01f;color:#17120a;font:800 1em/1.2 Tektur,Impact,sans-serif;text-decoration:none}
+a:hover,a:focus-visible{background:#ffc650}
+</style>
+</head>
+<body>
+<main>
+  <img src="/img/pigeon.webp" width="484" height="640" alt="">
+  <div>
+    <h1 id="h">Снесено</h1>
+    <p id="p">По этому адресу ничего нет. Голубь говорит, что так и было.</p>
+    <a id="a" href="/">На главную</a>
+  </div>
+</main>
+<script>
+{
+let l;try{l=localStorage.lang}catch{}
+if(!l)l=/^(ru|be|uk|kk)/i.test(navigator.language)?'ru':'en';
+if(l=='en'){document.documentElement.lang='en';document.title='Demolished. Disco Samovar';h.textContent='Demolished';p.textContent='There is nothing at this address. The pigeon says it was like that already.';a.textContent='To the main page'}
+}
+</script>
+</body>
+</html>
