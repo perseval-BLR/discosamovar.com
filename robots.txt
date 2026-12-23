@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://discosamovar.com/sitemap.xml
