@@ -51,26 +51,28 @@ nav i{width:22px;height:22px;border-radius:50%;border:2px solid #777}
 .btn.b{background:var(--ink);color:var(--bg)}
 #say{min-height:1.5em}
 
-/* галерея: экран и лента, как в магазине игр */
-#media{padding:clamp(36px,5vw,80px) var(--gap) 0}
+/* галерея: первая запись крупно, четыре рядом, остальные в просмотре */
+#media{padding:clamp(20px,2.4vw,40px) var(--gap) 0}
 #media[hidden]{display:none}
-#stage{position:relative;aspect-ratio:16/9;width:100%;max-width:calc(68svh*16/9);margin:0 auto;border-radius:12px;overflow:hidden;background:#000}
-#stage>*{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#000}
-#stage img{width:100%;height:100%;object-fit:contain}
-#stage .play{position:absolute;inset:0;margin:auto;width:clamp(76px,8vw,130px);height:clamp(76px,8vw,130px);border-radius:50%;background:var(--red);display:grid;place-items:center;transition:transform .15s}
-#stage button:hover .play{transform:scale(1.08)}
+#mos{display:grid;grid-template-columns:minmax(0,2.03fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(8px,.9vw,16px)}
+#mos button{position:relative;aspect-ratio:16/9;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:#000;color:#fff}
+#mos button:first-child{grid-row:1/3;aspect-ratio:auto;min-height:100%}
+#mos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+#mos button:hover img{transform:scale(1.03)}
+#mos .play{pointer-events:none}
+.play{position:absolute;inset:0;margin:auto;width:clamp(64px,7vw,116px);aspect-ratio:1;border-radius:50%;background:var(--red);display:grid;place-items:center}
 .play svg{width:42%;margin-left:8%}
-#cap{text-align:center;margin:14px auto;min-height:1.5em}
-#strip{display:flex;gap:12px;overflow-x:auto;padding:4px 4px 14px;justify-content:safe center;scroll-snap-type:x proximity}
-#strip button{position:relative;flex:none;width:clamp(132px,13vw,230px);aspect-ratio:16/9;padding:0;border:0;border-radius:8px;overflow:hidden;background:#000;opacity:.6;scroll-snap-align:center}
-#strip button:hover{opacity:.9}
-#strip [aria-pressed=true]{opacity:1;box-shadow:0 0 0 4px var(--red)}
-#strip img{width:100%;height:100%;object-fit:cover}
-#strip svg{position:absolute;inset:0;margin:auto;width:32px;height:32px;filter:drop-shadow(0 0 5px #000)}
-#big{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#000}
+#mos .more{position:absolute;inset:0;display:grid;place-items:center;background:#0009;font:800 clamp(22px,2.4vw,44px)/1.1 Tektur,Impact,sans-serif}
+#big{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#000;color:#fff}
 #big::backdrop{background:#000}
-#big img{width:100%;height:100%;object-fit:contain}
-#big button{position:absolute;top:16px;right:16px;width:56px;height:56px;border:0;border-radius:50%;background:#000a;color:#fff;font:700 26px/1 Arial,sans-serif}
+#pane{position:absolute;inset:0 0 64px;touch-action:pan-y}
+html:has(#big[open]){overflow:hidden}
+#pane>*{width:100%;height:100%;border:0;outline:0;object-fit:contain;display:block}
+#big p{position:absolute;inset:auto 0 0;height:64px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:20px;line-height:1.2}
+#big button{position:absolute;width:56px;height:56px;border:0;border-radius:50%;background:#000b;display:grid;place-items:center}
+#big button:hover{background:#cf331f}
+#big svg{width:28px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#prev{left:12px;top:calc(50% - 60px)}#next{right:12px;top:calc(50% - 60px)}#shut{right:12px;top:12px}
 
 /* плеер, способы, эпохи, сроки */
 .sec{padding:clamp(48px,6vw,104px) var(--gap) 0;display:grid;gap:clamp(22px,2.6vw,42px);scroll-margin-top:0}
@@ -149,6 +151,7 @@ dl{grid-column:1/-1;margin:0;display:grid;grid-template-columns:repeat(3,minmax(
   .hero{position:relative;left:0;top:0;transform:none;width:auto;max-width:760px}
   #title{max-width:min(100%,680px)}
   footer,dl,#ways,#road ol{grid-template-columns:minmax(0,1fr)}
+  #mos{grid-template-columns:repeat(2,minmax(0,1fr))}#mos button:first-child{grid-row:auto;grid-column:1/-1;aspect-ratio:16/9;min-height:0}
   .ars{grid-template-columns:repeat(2,minmax(0,1fr))}#eras ul{grid-template-columns:repeat(2,minmax(0,1fr))}#eras li{padding:10px 12px 14px}
   #road ol{border-top:0;border-left:4px solid var(--red);margin-left:8px;gap:24px}#road li{padding:0 0 0 26px}#road li::before{top:3px;left:-12px}
   #nums{min-height:calc(7em + 28px)}
@@ -172,17 +175,15 @@ dl{grid-column:1/-1;margin:0;display:grid;grid-template-columns:repeat(3,minmax(
     <h1><img id="title" width="1120" height="440" alt="Бюро разрушений"></h1>
     <p class="hook" data-t="hook">Снесите дом.<br>Не заденьте гараж.</p>
     <p data-t="line">Игра о сносе зданий, где ничего не записано заранее. Способ выбираете вы, остальное решает физика.</p>
-    <div class="acts"><button class="btn" id="see" data-t="see">Смотреть снос</button><a class="btn b" href="https://boosty.to/perseval" data-t="help">Поддержать на Boosty</a></div>
+    <div class="acts"><button class="btn" id="see" data-t="see">Смотреть анонс</button><a class="btn b" href="https://boosty.to/perseval" data-t="help">Поддержать на Boosty</a></div>
     <p class="when" data-t="when">Демо скоро. Выход Q1 2027. PC</p>
     <p id="say" aria-live="polite"></p>
   </div>
 </section>
-<section id="media" hidden aria-label="Видео и кадры">
-  <div id="stage"></div>
-  <p id="cap" aria-live="polite"></p>
-  <div id="strip"></div>
+<section id="media" hidden>
+  <div id="mos"></div>
 </section>
-<dialog id="big"><img alt=""><button aria-label="Закрыть">✕</button></dialog>
+<dialog id="big"><div id="pane"></div><p><span id="cap" aria-live="polite"></span><b id="num"></b></p><button id="prev"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="next"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button><button id="shut"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></dialog>
 <section id="tries" class="sec">
   <h2 class="big" data-t="p0">Одна пятиэтажка, три попытки</h2>
   <p class="lead" data-t="v0">Ни одна не засчитана: дом надо снести, а гараж рядом сохранить. Кадры из ранней сборки игры, взрыв замедлен, время можно перематывать.</p>
@@ -259,7 +260,7 @@ const keep=(k,v)=>{try{localStorage[k]=v}catch{}},had=k=>{try{return localStorag
 const ORDER=['light','dark','white'];
 
 /* ---------- язык */
-const EN={"hook":"Drop the house.<br>Spare the garage.","line":"A demolition game where nothing is pre-recorded. You choose the method, physics does the rest.","see":"Watch it fall","help":"Support on Boosty","when":"Demo soon. Release Q1 2027. PC","p0":"One block, three attempts","v0":"None of them accepted: the house has to go, the garage next to it has to stay. Footage from an early build, the blast is slowed down and you can scrub through time.","a1":"Every house falls its own way","a2":"Houses have walls, floors, furniture and a load model. The same block comes down differently with different charges.","b1":"Orders with conditions","b2":"There is a budget and a list of things that must survive. Dropping a house is easy, dropping it neatly is not.","c1":"Each era has its own physics","c2":"Panels, ancient stone, timber, steel, weak gravity. The same trick brings a different collapse in every era.","x0":"Ways to demolish","x1":"Explosives","x1l":"TNT<br>Plastic<br>Black powder<br>Petrol","x2":"Machines","x2l":"Wrecking ball<br>Winch<br>Saw","x3":"Guns","x3l":"Tank<br>Rocket launcher<br>Trebuchet<br>Bombard","x4":"Oddities","x4l":"A whale from the sky<br>Rubber duck","x5":"Disasters","x5l":"Tornado<br>Flood<br>Meteorite<br>Hurricane<br>Earthquake","e":"Eras","el":"The yard and antiquity are already in the game. The other eras are planned and will come in updates.","e0":"Our Yard","e0d":"Panels hold at the joints, a tower folds floor by floor","e0s":"In the game","e1":"Antiquity","e1d":"Stones without mortar: an arch stands while its keystone does","e1s":"In the game","e2":"Ancient Egypt","e2d":"You cannot topple that much mass: look for the hollows inside","e2s":"Planned","e3":"Middle Ages","e3d":"Thick stone and timber floors, fire creeps along the wood","e3s":"Planned","e4":"Wild West","e4d":"Light timber frames fold sideways in one piece","e4s":"Planned","e5":"Stone Age","e5d":"Slabs on slabs and hollows in the rock","e5s":"Planned","e6":"Space","e6d":"Weak gravity: debris flies long and far","e6s":"Planned","e7":"Cyberpunk","e7d":"Steel bends instead of crumbling","e7s":"Planned","e8":"Pirates","e8d":"A level on water: piles, tide, sinking debris","e8s":"Planned","sb":"Sandbox","sbd":"Any place, season, weather and disaster. Money does not count.","sbs":"In the game","r0":"What and when","r1":"Now","r1d":"The yard and antiquity, sandbox, weather and disasters","r2":"Soon","r2d":"Demo","r3":"Q1 2027","r3d":"Release on PC","r4":"After release","r4d":"New eras, buildings and orders in updates","t0":"How the destruction works","t1":"Unreal Engine 5.9","t2":"Nanite and Lumen. Path tracing and DLSS with Ray Reconstruction on NVIDIA RTX graphics cards.","t3":"Blasts by formula","t4":"Wave pressure follows the Kinney and Graham formula, the fireball follows the mass of the charge. The wave bends around houses, weakens behind corners and bounces off walls.","t5":"Fire and smoke","t6":"Gas is simulated on the graphics card, up to 3.5 million cells around the building. Smoke is held by walls, escapes through breaches and drifts with the wind.","t7":"Houses from drawings","t8":"The two-storey house follows a drawing of the Soviet 201 series, the five-storey block follows the 1-464 series layout: load-bearing walls, stairs and rooms included.","t9":"Collapse","t10":"The game tracks which elements carry the load. Falling floors overload the ones below, following Zdeněk Bažant’s work on progressive collapse.","t11":"Ancient masonry","t12":"Stones laid without mortar hold by weight and friction, arches pass their thrust to the piers. Models: the Maison Carrée, the Pont du Gard and the houses of Ostia.","t13":"The formulas come from published research, but this is a game, not an engineering tool: building strength is tuned for gameplay.","fin":"Read it all? You can demolish this too.","boom":"Demolish this site","who":"Disco Samovar, an independent game studio.","pubs":"Publishers and press: <a href=\"../#pub\">contacts and facts</a>","ue":"Made with Unreal Engine 5.9"};
+const EN={"hook":"Drop the house.<br>Spare the garage.","line":"A demolition game where nothing is pre-recorded. You choose the method, physics does the rest.","see":"Watch the trailer","help":"Support on Boosty","when":"Demo soon. Release Q1 2027. PC","p0":"One block, three attempts","v0":"None of them accepted: the house has to go, the garage next to it has to stay. Footage from an early build, the blast is slowed down and you can scrub through time.","a1":"Every house falls its own way","a2":"Houses have walls, floors, furniture and a load model. The same block comes down differently with different charges.","b1":"Orders with conditions","b2":"There is a budget and a list of things that must survive. Dropping a house is easy, dropping it neatly is not.","c1":"Each era has its own physics","c2":"Panels, ancient stone, timber, steel, weak gravity. The same trick brings a different collapse in every era.","x0":"Ways to demolish","x1":"Explosives","x1l":"TNT<br>Plastic<br>Black powder<br>Petrol","x2":"Machines","x2l":"Wrecking ball<br>Winch<br>Saw","x3":"Guns","x3l":"Tank<br>Rocket launcher<br>Trebuchet<br>Bombard","x4":"Oddities","x4l":"A whale from the sky<br>Rubber duck","x5":"Disasters","x5l":"Tornado<br>Flood<br>Meteorite<br>Hurricane<br>Earthquake","e":"Eras","el":"The yard and antiquity are already in the game. The other eras are planned and will come in updates.","e0":"Our Yard","e0d":"Panels hold at the joints, a tower folds floor by floor","e0s":"In the game","e1":"Antiquity","e1d":"Stones without mortar: an arch stands while its keystone does","e1s":"In the game","e2":"Ancient Egypt","e2d":"You cannot topple that much mass: look for the hollows inside","e2s":"Planned","e3":"Middle Ages","e3d":"Thick stone and timber floors, fire creeps along the wood","e3s":"Planned","e4":"Wild West","e4d":"Light timber frames fold sideways in one piece","e4s":"Planned","e5":"Stone Age","e5d":"Slabs on slabs and hollows in the rock","e5s":"Planned","e6":"Space","e6d":"Weak gravity: debris flies long and far","e6s":"Planned","e7":"Cyberpunk","e7d":"Steel bends instead of crumbling","e7s":"Planned","e8":"Pirates","e8d":"A level on water: piles, tide, sinking debris","e8s":"Planned","sb":"Sandbox","sbd":"Any place, season, weather and disaster. Money does not count.","sbs":"In the game","r0":"What and when","r1":"Now","r1d":"The yard and antiquity, sandbox, weather and disasters","r2":"Soon","r2d":"Demo","r3":"Q1 2027","r3d":"Release on PC","r4":"After release","r4d":"New eras, buildings and orders in updates","t0":"How the destruction works","t1":"Unreal Engine 5.9","t2":"Nanite and Lumen. Path tracing and DLSS with Ray Reconstruction on NVIDIA RTX graphics cards.","t3":"Blasts by formula","t4":"Wave pressure follows the Kinney and Graham formula, the fireball follows the mass of the charge. The wave bends around houses, weakens behind corners and bounces off walls.","t5":"Fire and smoke","t6":"Gas is simulated on the graphics card, up to 3.5 million cells around the building. Smoke is held by walls, escapes through breaches and drifts with the wind.","t7":"Houses from drawings","t8":"The two-storey house follows a drawing of the Soviet 201 series, the five-storey block follows the 1-464 series layout: load-bearing walls, stairs and rooms included.","t9":"Collapse","t10":"The game tracks which elements carry the load. Falling floors overload the ones below, following Zdeněk Bažant’s work on progressive collapse.","t11":"Ancient masonry","t12":"Stones laid without mortar hold by weight and friction, arches pass their thrust to the piers. Models: the Maison Carrée, the Pont du Gard and the houses of Ostia.","t13":"The formulas come from published research, but this is a game, not an engineering tool: building strength is tuned for gameplay.","fin":"Read it all? You can demolish this too.","boom":"Demolish this site","who":"Disco Samovar, an independent game studio.","pubs":"Publishers and press: <a href=\"../#pub\">contacts and facts</a>","ue":"Made with Unreal Engine 5.9"};
 const SAY={ru:['Объект снесён.','Соседние здания не пострадали.','Площадка свободна.','Заказ выполнен.','Можно строить заново.'],en:['Demolished.','The neighbouring buildings are intact.','The site is clear.','Order complete.','Ready to build again.']};
 const T=[...document.querySelectorAll('[data-t]')],RU=T.map(e=>e.innerHTML);let L='ru',n=0;
 const paint=()=>{const th=R.dataset.theme;$('#title').src=`../img/title-${L}-${th=='dark'?'light':'dark'}.webp`;
@@ -272,7 +273,7 @@ const small=matchMedia('(max-width:820px)').matches,pic=$('#pic'),snap=new Image
 snap.src=pic.poster=still?'film/hero-boom.webp':'film/hero.webp';if(!still)pic.src=`film/hero${small?'-s':''}.mp4`;pic.muted=true;
 const POS=()=>parseFloat(getComputedStyle(pic).objectPosition)/100,cover=(w,h)=>{const r=w/h/(16/9),x=Math.min(1,r),y=Math.min(1,1/r);return[x,y,(1-x)*POS(),(1-y)*.5]};
 new IntersectionObserver(([x])=>{if(still)return;x.isIntersecting?pic.play().catch(()=>{}):pic.pause()}).observe(pic);
-$('#see').onclick=()=>{const m=$('#media');if(m.hidden)choose(way,true);(m.hidden?$('#demo'):m).scrollIntoView({behavior:still?'auto':'smooth',block:'center'})};
+$('#see').onclick=()=>{if(LIST.length)return open_(0);choose(way,true);$('#demo').scrollIntoView({behavior:still?'auto':'smooth',block:'center'})};
 
 /* ---------- снос: старая сцена раскалывается, за ней стоит новая тема */
 const fx=$('#fx'),top_=$('#top');let raf=0;
@@ -336,21 +337,22 @@ $('#seek').oninput=e=>{held=true;if(!vid)choose(way);vid.pause();if(vid.duration
 new IntersectionObserver(([x])=>{near=x.isIntersecting;if(near){if(!vid)choose(way);if(!still&&!held&&!vid.ended)begin()}else if(vid)vid.pause()},{threshold:.35}).observe($('#film'));
 
 /* ---------- галерея: список лежит в media.js */
-const LIST=typeof MEDIA=='undefined'?[]:MEDIA.bureau||[],TRI='<svg viewBox="0 0 10 10" fill="#fff" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg>';let at=0;
+const LIST=typeof MEDIA=='undefined'?[]:MEDIA.bureau||[],TRI='<span class="play"><svg viewBox="0 0 10 10" fill="#fff" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg></span>';let at=0;
 const kind=u=>{let m;if(m=u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/))return{yt:m[1],src:`https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0`};if(m=u.match(/video(-?\d+)_(\d+)/))return{src:`https://vk.com/video_ext.php?oid=${m[1]}&id=${m[2]}&hd=2&autoplay=1`};return{file:u}};
-const el=(t,o={})=>Object.assign(document.createElement(t),o);
-const cover_=(it,big)=>{const i=el('img',{alt:''});if(it.shot){i.src=`shots/${it.shot}${big?'':'-s'}.webp`;return i}
-  const k=kind(it.video);if(it.poster)i.src=it.poster;else if(k.yt){const u=q=>`https://i.ytimg.com/vi/${k.yt}/${q}.jpg`;i.onload=()=>{if(i.naturalWidth<200&&!i.src.includes('/hq'))i.src=u('hqdefault')};i.onerror=()=>{if(!i.src.includes('/hq'))i.src=u('hqdefault')};i.src=u(big?'maxresdefault':'mqdefault')}return i};
-const name=it=>it[L]||it.ru||'';
-const stage=(n,move)=>{at=(n+LIST.length)%LIST.length;const it=LIST[at],b=el('button');b.setAttribute('aria-label',(it.video?(L=='en'?'Play: ':'Смотреть: '):'')+(name(it)||(L=='en'?'Open full screen':'На весь экран')));b.append(cover_(it,true));
-  if(it.video){const s=el('span',{className:'play'});s.innerHTML=TRI;b.append(s);b.onclick=()=>{const k=kind(it.video),v=k.file?el('video',{src:k.file,controls:true,autoplay:true,playsInline:true}):el('iframe',{src:k.src,allow:'autoplay; encrypted-media; fullscreen; picture-in-picture',allowFullscreen:true,title:name(it)||'video'});if(!k.file)v.referrerPolicy='strict-origin-when-cross-origin';$('#stage').replaceChildren(v)}}
-  else b.onclick=()=>{$('#big img').src=`shots/${it.shot}.webp`;$('#big').showModal()};
-  $('#stage').replaceChildren(b);caption();[...$('#strip').children].forEach((x,i)=>{x.setAttribute('aria-pressed',i==at);if(i==at&&move){const s=$('#strip');s.scrollTo({left:x.offsetLeft-s.offsetLeft-(s.clientWidth-x.clientWidth)/2,behavior:still?'auto':'smooth'})}})};
-const caption=()=>{const it=LIST[at],c=$('#cap');c.textContent=name(it);if(it.video&&/^https?:/.test(it.video)&&!kind(it.video).file){const vk=/vk/.test(it.video)&&!kind(it.video).yt,a=el('a',{href:it.video,target:'_blank',rel:'noopener',textContent:(L=='en'?'Open on ':'Открыть на ')+(vk?'VK':'YouTube')});c.append(c.textContent?' · ':'',a)}};
-const names=()=>{if(!LIST.length)return;[...$('#strip').children].forEach((x,i)=>x.setAttribute('aria-label',name(LIST[i])||`${i+1}`));caption()};
-if(LIST.length){$('#media').hidden=false;$('#strip').append(...LIST.map((it,i)=>{const b=el('button');const m=cover_(it);m.loading='lazy';b.append(m);if(it.video)b.insertAdjacentHTML('beforeend',TRI);b.onclick=()=>stage(i,true);return b}));if(LIST.length<2)$('#strip').style.display='none';stage(0);
-  $('#big').onclick=()=>$('#big').close();
-  addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;if($('#big').open){let i=at;do i=(i+d+LIST.length)%LIST.length;while(!LIST[i].shot);stage(i,true);$('#big img').src=`shots/${LIST[i].shot}.webp`}else if($('#media').contains(document.activeElement))stage(at+d,true)})}
+const el=(t,o={})=>Object.assign(document.createElement(t),o),name=it=>it[L]||it.ru||'';
+const thumb=it=>it.shot?`shots/${it.shot}-s.webp`:it.poster||(kind(it.video).yt?`https://i.ytimg.com/vi/${kind(it.video).yt}/hqdefault.jpg`:'');
+const open_=i=>{at=(i+LIST.length)%LIST.length;const it=LIST[at];let x;
+  if(it.shot){x=el('img',{src:`shots/${it.shot}.webp`,alt:name(it)});for(const d of[1,-1]){const n=LIST[(at+d+LIST.length)%LIST.length];if(n.shot)new Image().src=`shots/${n.shot}.webp`}}
+  else{const k=kind(it.video);x=k.file?el('video',{src:k.file,poster:it.poster||'',controls:true,autoplay:true,playsInline:true}):el('iframe',{allow:'autoplay; encrypted-media; fullscreen; picture-in-picture',allowFullscreen:true,title:name(it)});if(!k.file){x.referrerPolicy='strict-origin-when-cross-origin';x.src=k.src}}
+  $('#pane').replaceChildren(x);caption();if(!$('#big').open)$('#big').showModal()};
+const caption=()=>{if(!LIST.length)return;const it=LIST[at],c=$('#cap');c.textContent=name(it);if(it.video&&!kind(it.video).file)c.append(' · ',el('a',{href:it.video,target:'_blank',rel:'noopener',textContent:(L=='en'?'Open on ':'Открыть на ')+(kind(it.video).yt?'YouTube':'VK')}));$('#num').textContent=`${at+1} / ${LIST.length}`};
+const names=()=>{if(!LIST.length)return;const en=L=='en';[...$('#mos').children].forEach((b,i)=>{const more=b.querySelector('.more');b.setAttribute('aria-label',(LIST[i].video?(en?'Play: ':'Смотреть: '):'')+name(LIST[i])+(more?(en?', more pictures':', ещё кадры'):''));if(more)more.textContent=(en?'More: ':'Ещё ')+(LIST.length-4)});
+  $('#media').setAttribute('aria-label',en?'Videos and screenshots':'Видео и кадры');for(const[k,r,e]of[['prev','Назад','Previous'],['next','Вперёд','Next'],['shut','Закрыть','Close']])$('#'+k).setAttribute('aria-label',en?e:r);caption()};
+if(LIST.length){$('#media').hidden=false;$('#mos').append(...LIST.slice(0,5).map((it,i)=>{const b=el('button');b.append(el('img',{src:i||!it.shot?thumb(it):`shots/${it.shot}.webp`,alt:''}));if(it.video)b.insertAdjacentHTML('beforeend',TRI);if(i==4&&LIST.length>5)b.append(el('span',{className:'more'}));b.onclick=()=>open_(i);return b}));
+  if(location.hash=='#media')requestAnimationFrame(()=>$('#media').scrollIntoView());
+  $('#prev').onclick=()=>open_(at-1);$('#next').onclick=()=>open_(at+1);$('#shut').onclick=()=>$('#big').close();$('#big').addEventListener('close',()=>$('#pane').replaceChildren());
+  $('#big').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&e.target.tagName!='VIDEO'){e.preventDefault();open_(at+d)}});
+  let x0=null;$('#pane').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});$('#pane').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(LIST[at].shot&&Math.abs(d)>50)open_(at+(d<0?1:-1))},{passive:true})}
 
 /* ---------- старт */
 if(!ORDER.includes(R.dataset.theme))R.dataset.theme='dark';
