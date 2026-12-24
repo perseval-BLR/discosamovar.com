@@ -88,6 +88,11 @@ nav i{width:22px;height:22px;border-radius:50%;border:2px solid #777}
 #go svg{width:24px;height:24px}
 #seek{flex:1;height:32px;accent-color:#ff5a3c;cursor:pointer}
 #nums{padding:8px clamp(12px,1.6vw,26px) 20px;min-height:calc(2.9em + 28px)}
+@media(min-width:1000px) and (min-aspect-ratio:1/1){
+  #demo{display:grid;grid-template-columns:minmax(0,960px) minmax(280px,1fr);grid-template-rows:auto auto 1fr;max-width:1400px}
+  #film{grid-row:1/4;align-self:start}#ways{grid-template-columns:minmax(0,1fr)}
+  #ways button{border-top:0;border-left:4px solid transparent}
+}
 #tech small{font-size:.86em;opacity:.8}
 
 footer{padding:clamp(36px,5vw,80px) var(--gap);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,4vw,60px) 60px;align-items:end}
@@ -257,8 +262,9 @@ const WAYS=[
  {id:'much',ru:['Мощный заряд','50 кг в двух метрах'],en:['Large charge','50 kg, two metres away'],say:{ru:'Обрушилось 41 % здания. Повреждён гараж, который просили сохранить, в соседнем доме выбиты окна.',en:'41% of the building collapsed. The garage that had to be kept is damaged and a neighbouring house lost its windows.'}},
  {id:'plan',ru:['Заряды по точкам','11 зарядов по 0,5 кг'],en:['Placed charges','11 charges, 0.5 kg each'],say:{ru:'Обрушилось 82 % здания, окна соседей целы. Но обломки раздавили гараж, который просили сохранить.',en:'82% of the building collapsed and the neighbours kept their windows. But the rubble crushed the garage that had to be kept.'}}];
 const ICO={play:'<path d="M7 4l14 8-14 8z"/>',pause:'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>',again:'<path d="M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/>'};
+const small=matchMedia('(max-width:820px)').matches; // телефону хватает 720p
 let way=2,vid=null,held=false,near=false;const films={};
-const film=i=>{const w=WAYS[i];if(!films[i]){const v=document.createElement('video');Object.assign(v,{muted:true,playsInline:true,preload:'auto',poster:`film/${w.id}.webp`,src:`film/${w.id}.mp4`});v.setAttribute('muted','');for(const x of['play','pause','ended'])v.addEventListener(x,()=>v==vid&&knob());v.addEventListener('error',()=>v==vid&&($('#go').disabled=true));$('#film').append(v);films[i]=v}return films[i]};
+const film=i=>{const w=WAYS[i];if(!films[i]){const v=document.createElement('video');Object.assign(v,{muted:true,playsInline:true,preload:'auto',poster:`film/${w.id}.webp`,src:`film/${w.id}${small?'-s':''}.mp4`});v.setAttribute('muted','');for(const x of['play','pause','ended'])v.addEventListener(x,()=>v==vid&&knob());v.addEventListener('error',()=>v==vid&&($('#go').disabled=true));$('#film').append(v);films[i]=v}return films[i]};
 const knob=()=>{const s=!vid||vid.paused&&!vid.ended?'play':vid.ended?'again':'pause',en=L=='en';$('#go').innerHTML=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ICO[s]}</svg>`;$('#go').setAttribute('aria-label',{play:en?'Play':'Пуск',pause:en?'Pause':'Пауза',again:en?'Play again':'Ещё раз'}[s])};
 const begin=()=>vid.play().catch(()=>{});
 const choose=(i,run)=>{const old=vid;way=i;vid=film(i);if(old&&old!=vid)old.pause();if(run)try{vid.currentTime=0}catch{}
