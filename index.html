@@ -41,19 +41,18 @@ section{padding:clamp(56px,7vw,130px) var(--gap)}
 ::view-transition-new(root){animation:dots .9s cubic-bezier(.4,0,.6,1);mask:radial-gradient(circle,#000 var(--r),#0000 calc(var(--r) + 1px)) 50% 50%/64px 64px;--r:64px}
 @keyframes dots{from{--r:0px}to{--r:48px}}
 
-header{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate;display:grid;place-items:center;text-align:center;padding:90px var(--gap) 40px}
+header{position:relative;height:clamp(360px,50svh,560px);overflow:hidden;isolation:isolate;display:grid;align-items:center;padding:84px var(--gap) 28px}
 #yard,#sky,#ball{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #sky{object-fit:cover;object-position:50% 40%}
 #ball{mix-blend-mode:multiply}[data-theme=dark] #ball{mix-blend-mode:screen}
 :root:not([data-theme=dark]) :is(#yard,#sky){display:none}
 [data-theme=dark] header::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(#0b101600,var(--bg));z-index:0}
-.mid{position:relative;z-index:2;display:grid;justify-items:center;gap:clamp(18px,2.2vh,30px)}
+.mid{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:clamp(24px,4vw,80px)}
 #bird{border:0;background:none;padding:0;border-radius:20px;will-change:transform}
-#bird img{width:auto;height:min(56svh,60vw);aspect-ratio:1400/988;object-fit:contain}
+#bird img{width:auto;height:clamp(210px,34svh,390px);aspect-ratio:1400/988;object-fit:contain}
 #bird.go img{animation:coo .5s 4}
 @keyframes coo{30%{transform:rotate(-2.5deg) scale(1.03)}70%{transform:rotate(2.5deg)}}
-.mid p{font-size:clamp(20px,1.7vw,32px);line-height:1.35;text-wrap:balance}
-.mid .acts{justify-content:center}
+.mid p{font-size:clamp(22px,2vw,38px);line-height:1.3;text-shadow:0 0 18px var(--bg),0 0 6px var(--bg)}
 nav{position:absolute;z-index:5;top:20px;left:var(--gap);right:var(--gap);display:flex;justify-content:flex-end;align-items:center;gap:16px}
 nav div{display:flex;gap:2px;padding:4px;border-radius:30px;background:var(--bg);box-shadow:0 0 0 1px var(--line)}
 nav button{width:44px;height:44px;border:0;border-radius:50%;background:none;font:700 16px Tektur,sans-serif;display:grid;place-items:center}
@@ -63,7 +62,7 @@ nav span{margin-right:auto;display:flex;gap:26px;padding:0 24px;min-height:52px;
 nav span a{text-decoration:none;padding:10px 0}nav span a:hover{text-decoration:underline}
 
 /* проекты */
-#games{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,4vw,80px);align-items:center}
+#games{padding-top:clamp(28px,3vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,4vw,80px);align-items:center}
 #games h2{margin-bottom:.6em}
 #list button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:22px 0;color:var(--mute);font:800 clamp(24px,2.3vw,42px)/1.1 Tektur,Impact,sans-serif}
 #list small{display:block;font:600 clamp(16px,1.1vw,20px)/1.4 Fira,Arial,sans-serif;margin-top:.35em}
@@ -99,6 +98,7 @@ footer{padding:0 var(--gap) 44px;display:flex;flex-wrap:wrap;gap:8px 40px;justif
   #shot{order:-1}#info{min-height:0}
   #bird img{height:auto;width:min(88vw,520px)}
   #links li a{grid-template-columns:minmax(0,1fr) auto}#links span{grid-row:2;grid-column:1/-1;margin-top:-10px}
+  header{height:auto;padding-top:92px}.mid{flex-direction:column;text-align:center;gap:14px}
 }
 @media(max-width:460px){.acts .btn{width:100%}#pub dl div{grid-template-columns:minmax(0,1fr);gap:2px}.mid .acts{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::view-transition-new(root){animation:none!important;transition:none!important}}
@@ -116,8 +116,7 @@ footer{padding:0 var(--gap) 44px;display:flex;flex-wrap:wrap;gap:8px 40px;justif
   </nav>
   <div class="mid">
     <h1><button id="bird" aria-label="Disco Samovar"><img id="logo" src="img/logo.webp" width="1400" height="988" alt="Disco Samovar"></button></h1>
-    <p data-t="hi">Независимая игровая студия.<br>Делаем игру о сносе зданий, где исход решает физика.</p>
-    <div class="acts"><a class="btn" href="#games" data-t="b1">Наши проекты</a><a class="btn b" href="#pub" data-t="b2">Издателям и прессе</a></div>
+    <p data-t="hi">Независимая игровая студия.<br>Делаем «Бюро разрушений», игру о сносе зданий.</p>
   </div>
 </header>
 
@@ -172,12 +171,12 @@ const $=s=>document.querySelector(s),R=document.documentElement,still=matchMedia
 const keep=(k,v)=>{try{localStorage[k]=v}catch{}},had=k=>{try{return localStorage[k]}catch{}};
 
 /* ---------- языки */
-const EN={n1:'Projects',n2:'Publishers',n3:'Links',hi:'An independent game studio.<br>We are making a demolition game where physics decides the outcome.',b1:'Our projects',b2:'Publishers and press',b3:'Open the game page',b4:'Videos and screenshots',
+const EN={n1:'Projects',n2:'Publishers',n3:'Links',hi:'An independent game studio.<br>We are making Demolition Bureau, a game about taking buildings down.',b3:'Open the game page',b4:'Videos and screenshots',
 g0:'Projects',p1:'Demolition Bureau',p2:'In development. Demo soon, release Q1 2027',p3:'The next game',p4:'Not announced yet',
 u0:'Publishers and press',u1:'We are open to working with publishers. Details about Demolition Bureau are available on request.',u2:'Write to us',u3:'Copy the address',
 d1:'Game',d2:'Demolition Bureau, a building demolition game with physics simulation',d3:'Stage',d4:'Playable build: a panel-block yard and antiquity, orders, sandbox',d5:'Platform',d6:'PC, Unreal Engine 5.9',d15:'Technology',d16:'Path tracing and DLSS, fire and smoke simulated on the graphics card, blasts by published formulas, houses from standard series. <a href="bureau/#tech">More</a>',d7:'Languages',d8:'English and Russian',d9:'Release',d10:'Q1 2027, then new eras and orders in updates',d11:'Team',d12:'One developer',d13:'Email',
 l0:'Where to find us',l1:'Development progress, votes and support',l2:'Game videos and hardware tests',l4:'Email',f1:'Unreal and Unreal Engine are trademarks of Epic Games, Inc.'};
-const P=[{img:'img/bureau.webp',url:'bureau/',ru:'Заказчик просит снести здание и не задеть соседние. Вы изучаете конструкцию, выбираете способ и укладываетесь в бюджет, а обрушение рассчитывает физика.',en:'A client wants a building gone and the neighbours untouched. Study the structure, choose the method, stay within the budget, and physics works out the collapse.'},
+const P=[{img:'img/bureau.webp',url:'bureau/',ru:'Снесите дом и не заденьте гараж. Способ выбираете вы: заряды, танк, требушет или кит с неба. Обвал нигде не записан, его рассчитывает физика.',en:'Drop the house and spare the garage. The method is yours: charges, a tank, a trebuchet or a whale from the sky. The collapse is not recorded anywhere, physics works it out.'},
 {img:'img/lot.webp',ru:'Расскажем о ней после выхода «Бюро разрушений».',en:'We will share details after Demolition Bureau is released.'}];
 const T=[...document.querySelectorAll('[data-t]')],RU=T.map(e=>e.innerHTML);let L='ru',cur=0;
 const paint=()=>{const th=R.dataset.theme;$('#logo').src=th=='white'?'img/logo-bw.webp':'img/logo.webp';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==th||b.dataset.v==L))};
