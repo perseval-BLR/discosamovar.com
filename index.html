@@ -7,7 +7,7 @@
 <meta name="description" content="Disco Samovar: независимая игровая студия. Проекты и контакты для издателей и прессы.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Disco Samovar">
-<meta property="og:description" content="Независимая игровая студия: один человек и голубь.">
+<meta property="og:description" content="Независимая игровая студия. В разработке «Бюро разрушений», игра о сносе зданий.">
 <meta property="og:url" content="https://discosamovar.com/">
 <meta property="og:image" content="https://discosamovar.com/img/og-studio.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -115,7 +115,7 @@ footer{padding:0 var(--gap) 44px;display:flex;flex-wrap:wrap;gap:8px 40px;justif
   </nav>
   <div class="mid">
     <h1><button id="bird" aria-label="Disco Samovar"><img id="logo" src="img/logo.webp" width="1400" height="988" alt="Disco Samovar"></button></h1>
-    <p data-t="hi">Независимая игровая студия.<br>Один человек, один голубь и физика, которая всё ломает.</p>
+    <p data-t="hi">Независимая игровая студия.<br>Делаем игру о сносе зданий, где исход решает физика.</p>
     <div class="acts"><a class="btn" href="#games" data-t="b1">Наши проекты</a><a class="btn b" href="#pub" data-t="b2">Издателям и прессе</a></div>
   </div>
 </header>
@@ -126,7 +126,7 @@ footer{padding:0 var(--gap) 44px;display:flex;flex-wrap:wrap;gap:8px 40px;justif
     <h2 data-t="g0">Проекты</h2>
     <div id="list">
       <button data-p="0" aria-pressed="true"><span data-t="p1">Бюро разрушений</span><small data-t="p2">В разработке. Демо скоро, выход Q1 2027</small></button>
-      <button data-p="1" aria-pressed="false"><span data-t="p3">Следующая игра</span><small data-t="p4">Участок свободен</small></button>
+      <button data-p="1" aria-pressed="false"><span data-t="p3">Следующая игра</span><small data-t="p4">Ещё не анонсирована</small></button>
     </div>
     <div id="info" aria-live="polite"><p id="say"></p><a class="btn" id="open" href="bureau/" data-t="b3">Открыть страницу игры</a> <a class="btn b" id="watch" href="bureau/#media" data-t="b4" hidden>Видео и кадры</a></div>
   </div>
@@ -137,11 +137,11 @@ footer{padding:0 var(--gap) 44px;display:flex;flex-wrap:wrap;gap:8px 40px;justif
   <div class="two">
     <div>
       <h2 data-t="u0">Издателям и прессе</h2>
-      <p class="lead" data-t="u1">Открыты к предложениям издателей. Подробности о «Бюро разрушений» расскажем по почте.</p>
+      <p class="lead" data-t="u1">Открыты к сотрудничеству с издателями. Подробности о «Бюро разрушений» пришлём по запросу.</p>
       <div class="acts"><a class="btn" href="mailto:hello@discosamovar.com?subject=Demolition%20Bureau" data-t="u2">Написать нам</a><button class="btn w" id="copy" data-t="u3">Скопировать почту</button></div>
     </div>
     <dl>
-      <div><dt data-t="d1">Игра</dt><dd data-t="d2">«Бюро разрушений», Demolition Bureau. Физическая игра про снос домов по заказам</dd></div>
+      <div><dt data-t="d1">Игра</dt><dd data-t="d2">«Бюро разрушений» (Demolition Bureau), игра о сносе зданий с физической симуляцией</dd></div>
       <div><dt data-t="d3">Стадия</dt><dd data-t="d4">Играбельная сборка: панельный двор и античность, заказы, песочница</dd></div>
       <div><dt data-t="d5">Платформа</dt><dd data-t="d6">PC, Unreal Engine 5.9</dd></div>
       <div><dt data-t="d15">Технологии</dt><dd data-t="d16">Трассировка путей и DLSS, расчёт огня и дыма на видеокарте, взрывы по опубликованным формулам, дома по типовым сериям. <a href="bureau/#tech">Подробнее</a></dd></div>
@@ -157,7 +157,7 @@ footer{padding:0 var(--gap) 44px;display:flex;flex-wrap:wrap;gap:8px 40px;justif
   <h2 data-t="l0">Где нас найти</h2>
   <ul>
     <li><a href="https://boosty.to/perseval"><b>Boosty</b><span data-t="l1">Ход разработки, голосования и поддержка</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 19 19 5M7 5h12v12"/></svg></a></li>
-    <li><a href="https://www.youtube.com/@perseval_BLR"><b>YouTube</b><span data-t="l2">Ролики об игре и тесты железа</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 19 19 5M7 5h12v12"/></svg></a></li>
+    <li><a href="https://www.youtube.com/@perseval_BLR"><b>YouTube</b><span data-t="l2">Видео об игре и тесты компьютерного железа</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 19 19 5M7 5h12v12"/></svg></a></li>
     <li><a href="mailto:hello@discosamovar.com"><b data-t="l4">Почта</b><span>hello@discosamovar.com</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 19 19 5M7 5h12v12"/></svg></a></li>
   </ul>
 </section>
@@ -171,13 +171,13 @@ const $=s=>document.querySelector(s),R=document.documentElement,still=matchMedia
 const keep=(k,v)=>{try{localStorage[k]=v}catch{}},had=k=>{try{return localStorage[k]}catch{}};
 
 /* ---------- языки */
-const EN={n1:'Projects',n2:'Publishers',n3:'Links',hi:'An independent game studio.<br>One person, one pigeon and physics that breaks everything.',b1:'Our projects',b2:'Publishers and press',b3:'Open the game page',b4:'Videos and screenshots',
-g0:'Projects',p1:'Demolition Bureau',p2:'In development. Demo soon, release Q1 2027',p3:'The next game',p4:'The lot is vacant',
-u0:'Publishers and press',u1:'We are open to offers from publishers. Write to us for the details of Demolition Bureau.',u2:'Write to us',u3:'Copy the address',
-d1:'Game',d2:'Demolition Bureau. A physics game about knocking houses down to order',d3:'Stage',d4:'Playable build: a panel-block yard and antiquity, orders, sandbox',d5:'Platform',d6:'PC, Unreal Engine 5.9',d15:'Technology',d16:'Path tracing and DLSS, fire and smoke simulated on the graphics card, blasts by published formulas, houses from standard series. <a href="bureau/#tech">More</a>',d7:'Languages',d8:'English and Russian',d9:'Release',d10:'Q1 2027, then new eras and orders in updates',d11:'Team',d12:'One developer',d13:'Email',
+const EN={n1:'Projects',n2:'Publishers',n3:'Links',hi:'An independent game studio.<br>We are making a demolition game where physics decides the outcome.',b1:'Our projects',b2:'Publishers and press',b3:'Open the game page',b4:'Videos and screenshots',
+g0:'Projects',p1:'Demolition Bureau',p2:'In development. Demo soon, release Q1 2027',p3:'The next game',p4:'Not announced yet',
+u0:'Publishers and press',u1:'We are open to working with publishers. Details about Demolition Bureau are available on request.',u2:'Write to us',u3:'Copy the address',
+d1:'Game',d2:'Demolition Bureau, a building demolition game with physics simulation',d3:'Stage',d4:'Playable build: a panel-block yard and antiquity, orders, sandbox',d5:'Platform',d6:'PC, Unreal Engine 5.9',d15:'Technology',d16:'Path tracing and DLSS, fire and smoke simulated on the graphics card, blasts by published formulas, houses from standard series. <a href="bureau/#tech">More</a>',d7:'Languages',d8:'English and Russian',d9:'Release',d10:'Q1 2027, then new eras and orders in updates',d11:'Team',d12:'One developer',d13:'Email',
 l0:'Where to find us',l1:'Development progress, votes and support',l2:'Game videos and hardware tests',l4:'Email',f1:'Unreal and Unreal Engine are trademarks of Epic Games, Inc.'};
-const P=[{img:'img/bureau.webp',url:'bureau/',ru:'Заказчик просит снести дом и не задеть соседей. Ставите заряды, жмёте пуск, дальше дом решает сам: у каждого есть стены, мебель и расчёт нагрузок.',en:'A client wants a house gone and the neighbours untouched. Place the charges, press the button, and the house decides the rest: each one has walls, furniture and a load model.'},
-{img:'img/lot.webp',ru:'Проекта ещё нет. Голубь осматривает место и просит не торопить.',en:'There is no project yet. The pigeon is inspecting the site and asks not to be rushed.'}];
+const P=[{img:'img/bureau.webp',url:'bureau/',ru:'Заказчик просит снести здание и не задеть соседние. Вы изучаете конструкцию, выбираете способ и укладываетесь в бюджет, а обрушение рассчитывает физика.',en:'A client wants a building gone and the neighbours untouched. Study the structure, choose the method, stay within the budget, and physics works out the collapse.'},
+{img:'img/lot.webp',ru:'Расскажем о ней после выхода «Бюро разрушений».',en:'We will share details after Demolition Bureau is released.'}];
 const T=[...document.querySelectorAll('[data-t]')],RU=T.map(e=>e.innerHTML);let L='ru',cur=0;
 const paint=()=>{const th=R.dataset.theme;$('#logo').src=th=='white'?'img/logo-bw.webp':'img/logo.webp';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==th||b.dataset.v==L))};
 const pick=i=>{cur=i;const p=P[i];$('#say').textContent=p[L];$('#pic').src=p.img;const s=$('#shot'),o=$('#open');o.hidden=!p.url;o.style.display=p.url?'':'none';$('#watch').style.display=p.url&&typeof MEDIA!='undefined'&&MEDIA.bureau?.length?'':'none';$('#watch').hidden=false;p.url?s.setAttribute('href',p.url):s.removeAttribute('href');document.querySelectorAll('#list button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i))};

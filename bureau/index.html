@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Бюро разрушений</title>
-<meta name="description" content="Игра про снос домов на Unreal Engine 5.9. Демо скоро, выход Q1 2027.">
+<meta name="description" content="Игра о сносе зданий на Unreal Engine 5.9. Демо скоро, выход Q1 2027.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Бюро разрушений / Demolition Bureau">
-<meta property="og:description" content="Игра про снос домов. Демо скоро, выход Q1 2027.">
+<meta property="og:description" content="Игра о сносе зданий с физической симуляцией. Демо скоро, выход Q1 2027.">
 <meta property="og:url" content="https://discosamovar.com/bureau/">
 <meta property="og:image" content="https://discosamovar.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -73,13 +73,21 @@ nav i{width:22px;height:22px;border-radius:50%;border:2px solid #777}
 /* наука: живой чертёж и карточки */
 #tech{padding:clamp(36px,5vw,80px) var(--gap) 0;display:grid;gap:clamp(24px,3vw,44px)}
 #tech .big{margin:0}
-#plan{background:#12395a;color:#e6f1fa;border-radius:12px;padding:clamp(16px,2.4vw,36px);background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:28px 28px}
-#plan svg{display:block;width:100%;height:auto;overflow:hidden}
-#plan svg *{vector-effect:non-scaling-stroke}
-#plan label{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:18px}
-#plan input{flex:1 1 240px;height:32px;accent-color:#ff5a3c;cursor:pointer}
-#kg{font:800 clamp(20px,1.6vw,28px)/1.1 Tektur,Impact,sans-serif;min-width:9.5em}
-#nums{margin:12px 0 0;min-height:1.4em}
+#tech .lead{max-width:44em;margin-top:-.6em}
+#demo{background:#0b1210;color:#fbeed3;border-radius:12px;overflow:hidden}
+#film{position:relative;aspect-ratio:16/9;background:#0b1210 url(film/plan.webp) center/cover;cursor:pointer}
+#film video{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .25s}
+#film video.on{opacity:1}
+#ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#0b1210}
+#ways button{border:0;border-top:4px solid transparent;background:#17221f;color:inherit;text-align:left;padding:14px clamp(12px,1.6vw,26px) 16px;line-height:1.3}
+#ways button:hover{background:#21302b}
+#ways [aria-pressed=true]{background:#26362f;border-color:#ff5a3c}
+#ways b{display:block;font:800 clamp(18px,1.5vw,27px)/1.15 Tektur,Impact,sans-serif;margin-bottom:.2em}
+#bar{display:flex;align-items:center;gap:16px;padding:16px clamp(12px,1.6vw,26px) 0}
+#go{width:52px;height:52px;flex:none;border:0;border-radius:50%;background:#cf331f;color:#fff;display:grid;place-items:center}
+#go svg{width:24px;height:24px}
+#seek{flex:1;height:32px;accent-color:#ff5a3c;cursor:pointer}
+#nums{padding:8px clamp(12px,1.6vw,26px) 20px;min-height:calc(2.9em + 28px)}
 #tech small{font-size:.86em;opacity:.8}
 
 footer{padding:clamp(36px,5vw,80px) var(--gap);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,4vw,60px) 60px;align-items:end}
@@ -94,7 +102,7 @@ dl{grid-column:1/-1;margin:0;display:grid;grid-template-columns:repeat(3,minmax(
   #wash{top:auto;bottom:0;height:calc(max(56svh,84vw) + 3px);background:linear-gradient(var(--bg) 4px,var(--bg0) 34%)}
   .hero{position:relative;left:0;top:0;transform:none;width:auto;max-width:760px}
   #title{max-width:min(100%,680px)}
-  footer,dl{grid-template-columns:minmax(0,1fr)}#nums{min-height:4.2em}
+  footer,dl,#ways{grid-template-columns:minmax(0,1fr)}#nums{min-height:calc(7em + 28px)}
 }
 @media(max-width:560px){nav a span{display:none}nav a{padding:0 12px}nav{gap:8px!important}}
 @media(max-width:460px){.acts .btn{width:100%}}
@@ -113,7 +121,7 @@ dl{grid-column:1/-1;margin:0;display:grid;grid-template-columns:repeat(3,minmax(
   </nav>
   <div class="hero">
     <h1><img id="title" width="1120" height="440" alt="Бюро разрушений"></h1>
-    <p data-t="line">Игра про снос домов. Заказчики странные, физика честная, корова не гибнет.</p>
+    <p data-t="line">Игра о сносе зданий. Изучите конструкцию, выберите способ и уложите дом так, чтобы соседние уцелели.</p>
     <p class="when" data-t="when">Демо скоро. Выход Q1 2027</p>
     <div class="acts"><button class="btn" id="boom" data-t="boom">Снести этот сайт</button><a class="btn b" href="https://boosty.to/perseval" data-t="help">Поддержать на Boosty</a></div>
     <p id="say" aria-live="polite"></p>
@@ -126,33 +134,35 @@ dl{grid-column:1/-1;margin:0;display:grid;grid-template-columns:repeat(3,minmax(
 </section>
 <dialog id="big"><img alt=""><button aria-label="Закрыть">✕</button></dialog>
 <section id="tech">
-  <h2 class="big" data-t="t0">Всё по науке. Кроме утки.</h2>
-  <div id="plan">
-    <svg viewBox="-9 -25 85 27" role="img" aria-labelledby="nums"></svg>
-    <label><span id="kg"></span><input id="mass" type="range" min="0" max="100" value="65"></label>
-    <p id="nums"></p>
+  <h2 class="big" data-t="t0">Как устроены разрушения</h2>
+  <p class="lead" data-t="v0">Одна пятиэтажка и три попытки, ни одна не засчитана: дом надо снести, а гараж рядом сохранить. Кадры из ранней сборки игры с трассировкой путей, взрыв замедлен, время можно перематывать.</p>
+  <div id="demo">
+    <div id="film"></div>
+    <div id="ways" role="group"></div>
+    <div id="bar"><button id="go"></button><input id="seek" type="range" min="0" max="1000" value="0"></div>
+    <p id="nums" aria-live="polite"></p>
   </div>
   <dl>
-    <div><dt data-t="t1">Unreal Engine 5.9</dt><dd data-t="t2">Nanite и Lumen. На видеокартах NVIDIA RTX свет считает трассировка путей, а кадр собирает DLSS с Ray Reconstruction.</dd></div>
+    <div><dt data-t="t1">Unreal Engine 5.9</dt><dd data-t="t2">Nanite и Lumen. На видеокартах NVIDIA RTX доступны трассировка путей и DLSS с Ray Reconstruction.</dd></div>
     <div><dt data-t="t3">Взрыв по формулам</dt><dd data-t="t4">Давление волны считается по формуле Кинни и Грэма, огненный шар по массе заряда. Волна огибает дома, слабеет за углом и отражается от стен.</dd></div>
-    <div><dt data-t="t5">Огонь и дым</dt><dd data-t="t6">Газ рассчитывает видеокарта, до 3,5 миллиона ячеек у дома. Стены держат дым, проломы его выпускают, ветер сносит.</dd></div>
+    <div><dt data-t="t5">Огонь и дым</dt><dd data-t="t6">Газ рассчитывается на видеокарте, до 3,5 миллиона ячеек вокруг здания. Дым задерживается стенами, выходит через проломы и уходит по ветру.</dd></div>
     <div><dt data-t="t7">Дома по чертежам</dt><dd data-t="t8">Двухэтажка по чертежу серии 201, пятиэтажка по планировке серии 1-464: с несущими стенами, лестницами и комнатами.</dd></div>
-    <div><dt data-t="t9">Обвал</dt><dd data-t="t10">Игра знает, что на чём держится. Упавшие этажи давят нижние по схеме из работ Зденека Бажанта о прогрессирующем обрушении.</dd></div>
-    <div><dt data-t="t11">Античность без раствора</dt><dd data-t="t12">Камни держатся весом и трением, арки распирают опоры. Образцы: Мезон Карре, Пон-дю-Гар и дома Остии.</dd></div>
+    <div><dt data-t="t9">Обвал</dt><dd data-t="t10">Игра отслеживает, какие элементы несут нагрузку. Упавшие этажи перегружают нижние по модели из работ Зденека Бажанта о прогрессирующем обрушении.</dd></div>
+    <div><dt data-t="t11">Античная кладка</dt><dd data-t="t12">Камни без раствора держатся весом и трением, арки передают распор на опоры. Образцы: Мезон Карре, Пон-дю-Гар и дома Остии.</dd></div>
   </dl>
-  <small data-t="t13">Это игра, а не инженерный расчёт: запас прочности домов подобран так, чтобы сносить было интересно.</small>
+  <small data-t="t13">Формулы взяты из открытых публикаций, но это игра, а не инженерный инструмент: прочность зданий настроена под игровой процесс.</small>
 </section>
 <footer>
-  <p class="big" data-t="big">Заряды, трос, пила, танк, резиновая уточка и кит с неба.</p>
+  <p class="big" data-t="big">Заряды, трос, пила, танк и менее очевидные способы.</p>
   <dl>
-    <div><dt data-t="o1">Как играть</dt><dd data-t="o2">Заказчик, бюджет и список того, что трогать нельзя. Ставите заряды, жмёте пуск, дальше дом решает сам.</dd></div>
-    <div><dt data-t="o3">Физика</dt><dd data-t="o4">Записанных анимаций нет: у каждого дома стены, мебель и расчёт нагрузок. Пятиэтажка разваливается примерно на 3700 кусков.</dd></div>
-    <div><dt data-t="o5">Погода</dt><dd data-t="o6">Мороз, ветер, дождь и ураган меняют, как упадёт дом.</dd></div>
-    <div><dt data-t="o7">Где</dt><dd data-t="o8">Панельный двор и античность. Новые эпохи, здания и заказы будут приходить в обновлениях.</dd></div>
-    <div><dt data-t="o9">Не трогать</dt><dd data-t="o10">Гараж, соседские окна, корову.</dd></div>
+    <div><dt data-t="o1">Как играть</dt><dd data-t="o2">Каждый заказ задаёт цель, бюджет и список того, что должно уцелеть. Вы планируете снос, запускаете его и отвечаете за результат.</dd></div>
+    <div><dt data-t="o3">Физика</dt><dd data-t="o4">Обрушение не записано заранее: у каждого дома есть стены, мебель и расчёт нагрузок. Пятиэтажка распадается примерно на 3700 фрагментов.</dd></div>
+    <div><dt data-t="o5">Погода</dt><dd data-t="o6">Мороз, ветер, дождь и ураган влияют на то, как упадёт здание.</dd></div>
+    <div><dt data-t="o7">Места</dt><dd data-t="o8">Панельный двор и античность. Новые эпохи, здания и заказы будут приходить в обновлениях.</dd></div>
+    <div><dt data-t="o9">Что должно уцелеть</dt><dd data-t="o10">Гараж, соседние окна и другие объекты: у каждого заказа свой список.</dd></div>
     <div><dt data-t="o11">Платформа</dt><dd data-t="o12">PC, русский и английский языки. Издателям: <a href="../#pub">контакты</a>.</dd></div>
   </dl>
-  <div class="who"><img src="../img/pigeon.webp" width="484" height="640" alt=""><p><span data-t="who">Disco Samovar: один человек и голубь.</span><br><a href="mailto:hello@discosamovar.com">hello@discosamovar.com</a><br><a href="https://www.youtube.com/@perseval_BLR">YouTube</a></p></div>
+  <div class="who"><img src="../img/pigeon.webp" width="484" height="640" alt=""><p><span data-t="who">Disco Samovar, независимая игровая студия.</span><br><a href="mailto:hello@discosamovar.com">hello@discosamovar.com</a><br><a href="https://www.youtube.com/@perseval_BLR">YouTube</a></p></div>
   <div class="ue"><svg viewBox="0 0 39 39" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M31.0884 22.2227C30.7496 23.7689 29.3052 28.0056 24.5705 30.2717L22.5739 28.0535L19.2209 31.3946C17.281 31.4041 12.9297 30.6555 9.88172 26.5061C9.88172 26.5061 10.5183 26.6651 10.9692 26.6735C11.4973 26.6831 12.0712 26.4906 12.0712 25.6092V16.9157C12.1279 16.1935 11.4274 15.2177 10.2555 15.4832C8.75924 15.8228 7.60179 19.525 7.60179 19.525C7.60661 15.0646 9.93598 12.0189 11.7095 10.505C13.9244 8.61325 16.0801 7.98785 17.7331 7.72955C16.1006 8.65272 15.1819 10.1594 15.1819 11.421C15.1819 13.4491 16.4165 13.2087 16.7818 12.9098V24.6418C16.7818 24.6418 16.8541 24.8308 17.0254 25.0556C17.2713 25.3796 17.7222 25.7755 18.4529 25.7755C19.6899 25.7755 21.2934 24.3764 21.2934 24.3764V14.8769C21.2934 13.9107 20.558 12.7436 19.8237 12.343C19.8237 12.343 21.1849 12.1002 22.2375 12.9014C22.4654 12.6276 22.6788 12.398 22.8656 12.215C25.3132 9.82939 27.622 9.15376 29.5451 8.81056H29.5475C29.5475 8.81056 26.0474 11.5358 26.0474 15.1914C26.0474 17.9106 26.1186 24.5426 26.1186 24.5426C27.4159 25.7874 29.345 23.9925 31.0884 22.2227Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M19.5006 0C8.7303 0 0 8.73058 0 19.5C0 30.2694 8.7303 39 19.5006 39C30.2709 39 39.0012 30.2694 39.0012 19.5C39.0012 8.73058 30.2697 0 19.5006 0ZM19.5006 0.858588C24.48 0.858588 29.1617 2.79818 32.6822 6.31864C36.2028 9.83909 38.1427 14.5207 38.1427 19.5C38.1427 24.4793 36.204 29.1609 32.6822 32.6814C29.1617 36.2018 24.48 38.1414 19.5006 38.1414C14.5212 38.1414 9.83952 36.2018 6.31895 32.6814C2.79717 29.1609 0.858441 24.4793 0.858441 19.5C0.858441 14.5207 2.79717 9.83909 6.31895 6.31864C9.83952 2.79699 14.5212 0.858588 19.5006 0.858588Z" fill="currentColor"/></svg><p data-t="ue">Сделано на Unreal Engine 5.9</p></div>
 </footer>
 
@@ -166,8 +176,8 @@ const load=t=>img[t]||(img[t]=['','-depth'].map(x=>{const i=new Image;i.src=`../
 const ready=t=>Promise.all(load(t).map(i=>i.decode()));
 
 /* ---------- язык */
-const EN={t0:'All by the science. Except the duck.',t1:'Unreal Engine 5.9',t2:'Nanite and Lumen. On NVIDIA RTX cards the light is path traced and DLSS with Ray Reconstruction puts the frame together.',t3:'Blasts by formula',t4:'Wave pressure follows the Kinney and Graham formula, the fireball follows the mass of the charge. The wave bends around houses, weakens behind corners and bounces off walls.',t5:'Fire and smoke',t6:'The graphics card simulates the gas, up to 3.5 million cells around the house. Walls hold the smoke, holes let it out, wind carries it away.',t7:'Houses from drawings',t8:'The two-storey house follows a drawing of the Soviet 201 series, the five-storey block follows the 1-464 series layout: load-bearing walls, stairs and rooms included.',t9:'Collapse',t10:'The game knows what rests on what. Falling floors crush the ones below, following Zdeněk Bažant’s work on progressive collapse.',t11:'Antiquity without mortar',t12:'Stones hold by weight and friction, arches push on their piers. Models: the Maison Carrée, the Pont du Gard and the houses of Ostia.',t13:'This is a game, not an engineering tool: the strength of the houses is tuned to make demolition fun.',o1:'How to play',o2:'A client, a budget and a list of things you must not touch. Place the charges, press the button, and the house decides the rest.',o3:'Physics',o4:'No recorded animations: every house has walls, furniture and a load model. A five-storey block breaks into about 3,700 pieces.',o5:'Weather',o6:'Frost, wind, rain and hurricanes change how a house falls.',o7:'Where',o8:'A panel-block yard and antiquity. New eras, buildings and orders will come in updates.',o9:'Do not touch',o10:'The garage, the neighbours’ windows, the cow.',o11:'Platform',o12:'PC, English and Russian. Publishers: <a href="../#pub">contacts</a>.',line:'A game about knocking houses down. Odd clients, honest physics, the cow never dies.',when:'Demo soon. Release Q1 2027',boom:'Demolish this site',help:'Support on Boosty',big:'Charges, a winch, a saw, a tank, a rubber duck and a whale from the sky.',who:'Disco Samovar: one person and a pigeon.',ue:'Made with Unreal Engine 5.9'};
-const SAY={ru:['Снесено. Под ним был ещё один.','Соседи интересуются, когда мы закончим.','Гараж цел. Мы проверили.','Голубь считает, что вы увлеклись.','Корова довольна.'],en:['Demolished. There was another one underneath.','The neighbours ask when we will be done.','The garage is intact. We checked.','The pigeon thinks you are enjoying this too much.','The cow approves.']};
+const EN={t0:'How the destruction works',v0:'One five-storey block and three attempts, none of them accepted: the house has to go, the garage next to it has to stay. Footage from an early build of the game with path tracing, the blast is slowed down and you can scrub through time.',t1:'Unreal Engine 5.9',t2:'Nanite and Lumen. Path tracing and DLSS with Ray Reconstruction on NVIDIA RTX graphics cards.',t3:'Blasts by formula',t4:'Wave pressure follows the Kinney and Graham formula, the fireball follows the mass of the charge. The wave bends around houses, weakens behind corners and bounces off walls.',t5:'Fire and smoke',t6:'Gas is simulated on the graphics card, up to 3.5 million cells around the building. Smoke is held by walls, escapes through breaches and drifts with the wind.',t7:'Houses from drawings',t8:'The two-storey house follows a drawing of the Soviet 201 series, the five-storey block follows the 1-464 series layout: load-bearing walls, stairs and rooms included.',t9:'Collapse',t10:'The game tracks which elements carry the load. Falling floors overload the ones below, following Zdeněk Bažant’s work on progressive collapse.',t11:'Ancient masonry',t12:'Stones laid without mortar hold by weight and friction, arches pass their thrust to the piers. Models: the Maison Carrée, the Pont du Gard and the houses of Ostia.',t13:'The formulas come from published research, but this is a game, not an engineering tool: building strength is tuned for gameplay.',o1:'How to play',o2:'Each order sets a goal, a budget and a list of things that must survive. You plan the demolition, launch it and answer for the result.',o3:'Physics',o4:'Nothing is pre-recorded: every house has walls, furniture and a load model. A five-storey block breaks into about 3,700 pieces.',o5:'Weather',o6:'Frost, wind, rain and hurricanes affect how a building falls.',o7:'Locations',o8:'A panel-block yard and antiquity. New eras, buildings and orders will come in updates.',o9:'What must survive',o10:'A garage, the neighbours’ windows and other objects: every order has its own list.',o11:'Platform',o12:'PC, English and Russian. Publishers: <a href="../#pub">contacts</a>.',line:'A game about taking buildings down. Study the structure, choose the method and drop the house without touching its neighbours.',when:'Demo soon. Release Q1 2027',boom:'Demolish this site',help:'Support on Boosty',big:'Charges, a winch, a saw, a tank and some less obvious methods.',who:'Disco Samovar, an independent game studio.',ue:'Made with Unreal Engine 5.9'};
+const SAY={ru:['Объект снесён.','Соседние здания не пострадали.','Площадка свободна.','Заказ выполнен.','Можно строить заново.'],en:['Demolished.','The neighbouring buildings are intact.','The site is clear.','Order complete.','Ready to build again.']};
 const T=[...document.querySelectorAll('[data-t]')],RU=T.map(e=>e.innerHTML);let L='ru',n=0;
 const paint=()=>{const th=R.dataset.theme;$('#title').src=`../img/title-${L}-${th=='dark'?'light':'dark'}.webp`;
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==th||b.dataset.v==L))};
@@ -241,15 +251,24 @@ addEventListener('pageshow',e=>{if(e.persisted){swap(had('theme')||'dark');const
 addEventListener('storage',e=>{if(e.key=='theme'&&e.newValue)swap(e.newValue)});
 cv.addEventListener('webglcontextlost',()=>{gl=null;on=false;cv.style.display='none'});
 
-/* ---------- живой чертёж: те же формулы, что в игре (огненный шар 3,23·M^⅓ м и 0,2·M^0,35 с, стёкла 6,9 кПа) */
-const wave=()=>{const M0=.5*100**($('#mass').value/100),M=M0<10?Math.round(M0*2)/2:Math.round(M0),k=Math.cbrt(M),D=3.23*k,T=.2*M**.35,G=16.4*k,en=L=='en';
-  const f=(x,d=0)=>x.toLocaleString(en?'en':'ru',{maximumFractionDigits:d,minimumFractionDigits:0}),ln='fill="none" stroke="#e6f1fa" stroke-width="1.5"';let s=`<path d="M-9 0H76" ${ln}/>`,all=0,out=0;
-  const house=(x,w,n,cols)=>{const st=2.7,cw=w/cols;s+=`<rect x="${x}" y="${-n*st-.8}" width="${w}" height="${n*st+.8}" ${ln} style="fill:#0d2c47"/>`;for(let j=0;j<n;j++)for(let i=0;i<cols;i++){const wx=x+cw*(i+.5),wy=-(j+.55)*st,b=Math.hypot(wx,wy)<G;all++;out+=b;s+=b?`<path d="M${wx-.65} ${wy-.7}l1.3 1.4m0-1.4l-1.3 1.4" fill="none" stroke="#ff7a5c" stroke-width="1.5"/>`:`<rect x="${wx-.65}" y="${wy-.7}" width="1.3" height="1.4" fill="#ffd27a"/>`}};
-  house(13,21,5,7);house(52,18,2,6);
-  s+=`<path d="M${-G} 0A${G} ${G} 0 0 1 ${G} 0" fill="#ff5a3c14" stroke="#ff7a5c" stroke-width="2.5" stroke-dasharray="9 7"/><path d="M${-D/2} 0A${D/2} ${D/2} 0 0 1 ${D/2} 0Z" fill="#ffb01f" stroke="#ff5a3c" stroke-width="2"/>`;
-  $('#plan svg').innerHTML=s;const t=en?`${f(M,1)} kg of TNT`:`${f(M,1)} кг тротила`;$('#kg').textContent=t;$('#mass').setAttribute('aria-label',en?'Charge mass':'Масса заряда');$('#mass').setAttribute('aria-valuetext',t);
-  $('#nums').textContent=en?`Fireball ${f(D,1)} m, burns for ${f(T,2)} s. Glass breaks up to ${f(G)} m away: ${out} of ${all} windows gone.`:`Огненный шар ${f(D,1)} м, горит ${f(T,2)} с. Стёкла вылетают до ${f(G)} м: без стекла ${out} из ${all} окон.`};
-$('#mass').oninput=wave;
+/* ---------- три сноса, сняты в игре: film/<id>.mp4 и .webp (первый кадр) */
+const WAYS=[
+ {id:'few',ru:['Слабый заряд','2 кг у стены'],en:['Small charge','2 kg at the wall'],say:{ru:'Стена пробита, дом стоит. Обрушилось около 1 % здания, заказ не выполнен.',en:'The wall is breached, the house still stands. About 1% of it collapsed, the order is not complete.'}},
+ {id:'much',ru:['Мощный заряд','50 кг в двух метрах'],en:['Large charge','50 kg, two metres away'],say:{ru:'Обрушилось 41 % здания. Повреждён гараж, который просили сохранить, в соседнем доме выбиты окна.',en:'41% of the building collapsed. The garage that had to be kept is damaged and a neighbouring house lost its windows.'}},
+ {id:'plan',ru:['Заряды по точкам','11 зарядов по 0,5 кг'],en:['Placed charges','11 charges, 0.5 kg each'],say:{ru:'Обрушилось 82 % здания, окна соседей целы. Но обломки раздавили гараж, который просили сохранить.',en:'82% of the building collapsed and the neighbours kept their windows. But the rubble crushed the garage that had to be kept.'}}];
+const ICO={play:'<path d="M7 4l14 8-14 8z"/>',pause:'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>',again:'<path d="M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/>'};
+let way=2,vid=null,held=false,near=false;const films={};
+const film=i=>{const w=WAYS[i];if(!films[i]){const v=document.createElement('video');Object.assign(v,{muted:true,playsInline:true,preload:'auto',poster:`film/${w.id}.webp`,src:`film/${w.id}.mp4`});v.setAttribute('muted','');for(const x of['play','pause','ended'])v.addEventListener(x,()=>v==vid&&knob());v.addEventListener('error',()=>v==vid&&($('#go').disabled=true));$('#film').append(v);films[i]=v}return films[i]};
+const knob=()=>{const s=!vid||vid.paused&&!vid.ended?'play':vid.ended?'again':'pause',en=L=='en';$('#go').innerHTML=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ICO[s]}</svg>`;$('#go').setAttribute('aria-label',{play:en?'Play':'Пуск',pause:en?'Pause':'Пауза',again:en?'Play again':'Ещё раз'}[s])};
+const begin=()=>vid.play().catch(()=>{});
+const choose=(i,run)=>{const old=vid;way=i;vid=film(i);if(old&&old!=vid)old.pause();if(run)try{vid.currentTime=0}catch{}
+  for(const v of Object.values(films))v.classList.toggle('on',v==vid);wave();if(run){held=false;begin()}else knob()};
+const wave=()=>{const en=L=='en';$('#ways').innerHTML=WAYS.map((w,i)=>`<button data-w="${i}" aria-pressed="${i==way}"><b>${w[L][0]}</b>${w[L][1]}</button>`).join('');$('#nums').textContent=WAYS[way].say[L];$('#seek').setAttribute('aria-label',en?'Time':'Время');knob()};
+$('#ways').onclick=e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.w,true)};
+$('#go').onclick=$('#film').onclick=()=>{if(!vid)choose(way,true);else if(vid.paused||vid.ended){held=false;begin()}else{held=true;vid.pause()}};
+$('#seek').oninput=e=>{held=true;if(!vid)choose(way);vid.pause();if(vid.duration)vid.currentTime=e.target.value/1000*(vid.duration-.04);knob()};
+(function tick(){if(near&&vid&&vid.duration&&!vid.paused)$('#seek').value=vid.currentTime/vid.duration*1000;requestAnimationFrame(tick)})();
+new IntersectionObserver(([x])=>{near=x.isIntersecting;if(near){if(!vid)choose(way);if(!still&&!held&&!vid.ended)begin()}else if(vid)vid.pause()},{threshold:.35}).observe($('#film'));
 
 /* ---------- галерея: список лежит в media.js */
 const LIST=typeof MEDIA=='undefined'?[]:MEDIA.bureau||[],TRI='<svg viewBox="0 0 10 10" fill="#fff" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg>';let at=0;
