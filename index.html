@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="darkreader-lock"><!-- у сайта свои три темы: расширения и браузер не перекрашивают -->
 <title>Disco Samovar</title>
-<meta name="description" content="Disco Samovar: независимая игровая студия. Проекты и контакты для издателей и прессы.">
+<meta name="description" content="Disco Samovar, независимая игровая студия. Делаем «Бюро разрушений», игру о сносе зданий с честной физикой. Анонс, скриншоты, контакты для издателей и прессы.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Disco Samovar">
 <meta property="og:description" content="Независимая игровая студия. В разработке «Бюро разрушений», игра о сносе зданий.">
@@ -68,10 +68,13 @@ nav span a{text-decoration:none;padding:10px 0}nav span a:hover{text-decoration:
 #list small{display:block;font:600 clamp(16px,1.1vw,20px)/1.4 Fira,Arial,sans-serif;margin-top:.35em}
 #list [aria-pressed=true]{color:var(--ink);border-top:5px solid var(--hot);padding-top:18px}
 #info{border-top:1px solid var(--line);padding-top:22px;min-height:14.5em}
-#info p+*{margin-top:1.1em}#info .btn{margin-right:8px}
-#shot{display:block;position:relative;overflow:hidden;border-radius:14px;aspect-ratio:16/10;background:#0b1016}
-#shot img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transition:transform .8s}
-a#shot[href]:hover img{transform:scale(1.04)}
+#info p{margin-bottom:1.1em}#info .btn{margin:0 8px 10px 0}
+#shot{display:block;position:relative;overflow:hidden;border-radius:14px;aspect-ratio:16/9;background:#0b1016}
+#shot>*:not(button){position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+#shot.film #pic,#shot:not(.film) :is(#loop,#play){display:none}
+#play{position:absolute;inset:0;width:100%;height:100%;border:0;background:linear-gradient(#0000 55%,#000a);color:#fff;display:flex;align-items:flex-end;gap:16px;padding:clamp(14px,1.8vw,30px);font:800 clamp(20px,1.9vw,34px)/1.1 Tektur,Impact,sans-serif}
+#play svg{width:clamp(52px,4.6vw,78px);aspect-ratio:1;padding:clamp(15px,1.4vw,24px);box-sizing:border-box;border-radius:50%;background:var(--hot);color:#fff;flex:none;overflow:visible}
+#play span{display:flex;align-items:center;height:clamp(52px,4.6vw,78px)}#play:hover svg{filter:brightness(1.12)}
 
 /* издателям */
 #pub{background:var(--gold);color:#16130b}
@@ -130,7 +133,7 @@ footer{padding:0 var(--gap) 44px;display:flex;flex-wrap:wrap;gap:8px 40px;justif
     </div>
     <div id="info" aria-live="polite"><p id="say"></p><a class="btn" id="open" href="bureau/" data-t="b3">Открыть страницу игры</a> <a class="btn b" id="watch" href="bureau/#media" data-t="b4" hidden>Видео и кадры</a></div>
   </div>
-  <a id="shot" href="bureau/" aria-label="Бюро разрушений"><img id="pic" src="img/bureau.webp" alt=""></a>
+  <div id="shot"><video id="loop" muted loop playsinline aria-hidden="true" tabindex="-1" poster="bureau/film/hero.webp"></video><img id="pic" src="img/bureau.webp" alt=""><button id="play"><svg viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg><span data-t="tr">Смотреть анонс</span></button></div>
 </section>
 
 <section id="pub">
@@ -147,6 +150,7 @@ footer{padding:0 var(--gap) 44px;display:flex;flex-wrap:wrap;gap:8px 40px;justif
       <div><dt data-t="d15">Технологии</dt><dd data-t="d16">Трассировка путей и DLSS, расчёт огня и дыма на видеокарте, взрывы по опубликованным формулам, дома по типовым сериям. <a href="bureau/#tech">Подробнее</a></dd></div>
       <div><dt data-t="d7">Языки</dt><dd data-t="d8">Русский и английский</dd></div>
       <div><dt data-t="d9">Выход</dt><dd data-t="d10">Q1 2027, дальше новые эпохи и заказы в обновлениях</dd></div>
+      <div><dt data-t="d17">Материалы</dt><dd data-t="d18"><a href="bureau/#media">Анонс, геймплей и 14 скриншотов</a></dd></div>
       <div><dt data-t="d11">Команда</dt><dd data-t="d12">Один разработчик</dd></div>
       <div><dt data-t="d13">Почта</dt><dd><a href="mailto:hello@discosamovar.com">hello@discosamovar.com</a></dd></div>
     </dl>
@@ -171,16 +175,20 @@ const $=s=>document.querySelector(s),R=document.documentElement,still=matchMedia
 const keep=(k,v)=>{try{localStorage[k]=v}catch{}},had=k=>{try{return localStorage[k]}catch{}};
 
 /* ---------- языки */
-const EN={n1:'Projects',n2:'Publishers',n3:'Links',hi:'An independent game studio.<br>We are making Demolition Bureau, a game about taking buildings down.',b3:'Open the game page',b4:'Videos and screenshots',
+const EN={tr:'Watch the trailer',d17:'Materials',d18:'<a href="bureau/#media">Trailer, gameplay and 14 screenshots</a>',n1:'Projects',n2:'Publishers',n3:'Links',hi:'An independent game studio.<br>We are making Demolition Bureau, a game about taking buildings down.',b3:'Open the game page',b4:'Videos and screenshots',
 g0:'Projects',p1:'Demolition Bureau',p2:'In development. Demo soon, release Q1 2027',p3:'The next game',p4:'Not announced yet',
 u0:'Publishers and press',u1:'We are open to working with publishers. Details about Demolition Bureau are available on request.',u2:'Write to us',u3:'Copy the address',
 d1:'Game',d2:'Demolition Bureau, a building demolition game with physics simulation',d3:'Stage',d4:'Playable build: a panel-block yard and antiquity, orders, sandbox',d5:'Platform',d6:'PC, Unreal Engine 5.9',d15:'Technology',d16:'Path tracing and DLSS, fire and smoke simulated on the graphics card, blasts by published formulas, houses from standard series. <a href="bureau/#tech">More</a>',d7:'Languages',d8:'English and Russian',d9:'Release',d10:'Q1 2027, then new eras and orders in updates',d11:'Team',d12:'One developer',d13:'Email',
 l0:'Where to find us',l1:'Development progress, votes and support',l2:'Game videos and hardware tests',l4:'Email',f1:'Unreal and Unreal Engine are trademarks of Epic Games, Inc.'};
-const P=[{img:'img/bureau.webp',url:'bureau/',ru:'Снесите дом и не заденьте гараж. Способ выбираете вы: заряды, танк, требушет или кит с неба. Обвал нигде не записан, его рассчитывает физика.',en:'Drop the house and spare the garage. The method is yours: charges, a tank, a trebuchet or a whale from the sky. The collapse is not recorded anywhere, physics works it out.'},
+const P=[{img:'img/bureau.webp',film:'iCYcc62bCfQ',url:'bureau/',ru:'Снесите дом и не заденьте гараж. Способ выбираете вы: заряды, танк, требушет или кит с неба. Обвал нигде не записан, его рассчитывает физика.',en:'Drop the house and spare the garage. The method is yours: charges, a tank, a trebuchet or a whale from the sky. The collapse is not recorded anywhere, physics works it out.'},
 {img:'img/lot.webp',ru:'Расскажем о ней после выхода «Бюро разрушений».',en:'We will share details after Demolition Bureau is released.'}];
 const T=[...document.querySelectorAll('[data-t]')],RU=T.map(e=>e.innerHTML);let L='ru',cur=0;
 const paint=()=>{const th=R.dataset.theme;$('#logo').src=th=='white'?'img/logo-bw.webp':'img/logo.webp';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==th||b.dataset.v==L))};
-const pick=i=>{cur=i;const p=P[i];$('#say').textContent=p[L];$('#pic').src=p.img;const s=$('#shot'),o=$('#open');o.hidden=!p.url;o.style.display=p.url?'':'none';$('#watch').style.display=p.url&&typeof MEDIA!='undefined'&&MEDIA.bureau?.length?'':'none';$('#watch').hidden=false;p.url?s.setAttribute('href',p.url):s.removeAttribute('href');document.querySelectorAll('#list button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i))};
+const pick=i=>{cur=i;const p=P[i];$('#say').textContent=p[L];$('#pic').src=p.img;const s=$('#shot'),o=$('#open');s.querySelector('iframe')?.remove();s.classList.toggle('film',!!p.film);loop();o.hidden=!p.url;o.style.display=p.url?'':'none';$('#watch').style.display=p.url&&typeof MEDIA!='undefined'&&MEDIA.bureau?.length?'':'none';$('#watch').hidden=false;document.querySelectorAll('#list button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i))};
+// анонс: без звука крутятся сцены из игры, по нажатию на том же месте играет ролик с YouTube
+let view=false;const small=innerWidth<=820,loop=()=>{const v=$('#loop');if(still)return;if(view&&$('#shot').classList.contains('film')&&!$('#shot iframe')){if(!v.src)v.src=`bureau/film/hero${small?'-s':''}.mp4`;v.muted=true;v.play().catch(()=>{})}else v.pause()};
+new IntersectionObserver(([x])=>{view=x.isIntersecting;loop()}).observe($('#shot'));
+$('#play').onclick=()=>{const f=document.createElement('iframe');f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title=$('#play').textContent;f.referrerPolicy='strict-origin-when-cross-origin';f.src=`https://www.youtube-nocookie.com/embed/${P[cur].film}?autoplay=1&rel=0`;$('#shot').append(f);loop();f.focus()};
 $('#list').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.p)};
 const lang=l=>{L=l;R.lang=l;T.forEach((e,i)=>e.innerHTML=l=='en'?EN[e.dataset.t]:RU[i]);pick(cur);paint()};
 $('#langs').onclick=e=>{const b=e.target.closest('button');if(b){lang(b.dataset.v);keep('lang',L)}};
