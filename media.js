@@ -7,23 +7,24 @@
    Кадр:   {shot:'имя', ru:'Подпись', en:'Caption'},
            файлы лежат в bureau/shots: имя.webp (большой) и имя-s.webp (маленький).
            Их делает скрипт «сайт-скриншоты.py» из обычных снимков.                                   */
+/* Ссылка на демо. Пустая строка: на странице написано «Демо скоро». Адрес файла или страницы загрузки: появится красная кнопка «Скачать демо». */
+const DEMO = '';
+
+/* Трейлер на YouTube, полные ссылки на русский и английский ролик. Пока пусто, играет файл bureau/film/trailer.mp4. */
+const TRAILER = {ru:'', en:''};
+const trailer = () => TRAILER[document.documentElement.lang] || TRAILER.ru;
+
 const MEDIA = {
   bureau: [
-    {video:'https://youtu.be/iCYcc62bCfQ', poster:'shots/trailer.webp', ru:'Анонс игры', en:'Announcement'},
-    {shot:'winter', ru:'Взрыв у пятиэтажки, зима', en:'A blast at the five-storey block, winter'},
-    {shot:'cow', ru:'Смерч уносит и корову, и дворника', en:'The tornado takes the cow and the janitor along'},
-    {shot:'flood', ru:'Потоп', en:'Flood'},
-    {shot:'charges', ru:'Расстановка зарядов', en:'Placing the charges'},
-    {video:'film/gameplay.mp4', poster:'shots/gameplay.webp', ru:'Геймплей, 30 секунд', en:'Gameplay, 30 seconds'},
-    {shot:'night', ru:'Ночной взрыв', en:'A blast at night'},
-    {shot:'whale', ru:'Кит с неба', en:'A whale from the sky'},
-    {shot:'panel', ru:'Обвал панельного дома', en:'A panel block coming down'},
-    {shot:'janitor', ru:'Дворник и ударная волна', en:'The janitor and the shock wave'},
-    {shot:'terms', ru:'Место, сезон, погоду, время и стихию можно менять', en:'Place, season, weather, time and disaster can be changed'},
-    {shot:'eyes', ru:'Вид от первого лица', en:'First-person view'},
-    {shot:'salvo', ru:'Залп', en:'Salvo'},
-    {shot:'meteor', ru:'Метеорит прилетает после взрыва', en:'A meteorite arrives after the blast'},
-    {shot:'tornado', ru:'Смерч добивает дом', en:'A tornado finishes the house'},
-    {shot:'report', ru:'Акт о сносе: сосед разбит, заказ не засчитан', en:'Demolition report: the neighbour is wrecked, the order is not accepted'},
+    {get video(){return trailer()||'film/trailer.mp4'}, poster:'shots/cover.webp', ru:'Трейлер', en:'Trailer'},
+    {shot:'rise', ru:'Скворечник', en:'The Birdhouse'},
+    {shot:'bolt', ru:'Гроза', en:'Thunderstorm'},
+    {shot:'street', ru:'Нижняя улица', en:'The lower street'},
+    {shot:'lift', ru:'Космический лифт', en:'Space elevator'},
+    {shot:'storm', ru:'Смерч', en:'Tornado'},
+    {shot:'desk', ru:'Пульт', en:'The remote'},
+    {shot:'laser', ru:'Луч с орбиты', en:'Orbital beam'},
+    {shot:'flywheel', ru:'Маховик', en:'Flywheel'},
+    {shot:'glass', ru:'Песочные часы', en:'Hourglass'},
   ],
 };
