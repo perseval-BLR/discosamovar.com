@@ -13,13 +13,14 @@ const DEMO = 'https://github.com/perseval-BLR/demolition-bureau/releases/downloa
 /* Другие места, где лежит демо. Пустая строка: пункта в меню «Скачать демо» нет. */
 const STORES = {itch:'https://discosamovar.itch.io/demolition-bureau', jolt:'https://gamejolt.com/games/demolition-bureau/1141829'};
 
-/* Трейлер на YouTube, полные ссылки на русский и английский ролик. Пока пусто, играет файл bureau/film/trailer.mp4. */
-const TRAILER = {ru:'', en:''};
-const trailer = () => TRAILER[document.documentElement.lang] || TRAILER.ru;
+/* Трейлер на YouTube, полные ссылки на русский и английский ролик. Русский на странице играет из файла bureau/film/trailer.mp4 (в России YouTube не открывается), ссылка на YouTube стоит под ним. */
+const TRAILER = {ru:'https://youtu.be/ddfug90iO-A', en:'https://youtu.be/S3q4nFZN8WY'};
+const en = () => document.documentElement.lang == 'en';
+const trailer = () => en() ? TRAILER.en : ''; /* для главной страницы студии: пусто = файл */
 
 const MEDIA = {
   bureau: [
-    {get video(){return trailer()||(document.documentElement.lang=='en'?'film/trailer-en.mp4':'film/trailer.mp4')}, poster:'shots/cover.webp', ru:'Трейлер', en:'Trailer'},
+    {get video(){return en()?TRAILER.en||'film/trailer-en.mp4':'film/trailer.mp4'}, get link(){return en()?TRAILER.en:TRAILER.ru}, poster:'shots/cover.webp', ru:'Трейлер', en:'Trailer'},
     {shot:'rise', ru:'Скворечник', en:'The Birdhouse'},
     {shot:'meteor', ru:'Метеорит', en:'Meteor'},
     {shot:'wave', ru:'Перегрузка кольца', en:'The ring overloads'},
