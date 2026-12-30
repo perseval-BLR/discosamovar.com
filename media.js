@@ -8,7 +8,7 @@
            файлы лежат в bureau/shots: имя.webp (большой) и имя-s.webp (маленький).
            Их делает скрипт «сайт-скриншоты.py» из обычных снимков.                                   */
 /* Ссылка на демо. Пустая строка: на странице написано «Демо скоро». Адрес файла или страницы загрузки: появится красная кнопка «Скачать демо». */
-const DEMO = 'https://github.com/perseval-BLR/discosamovar.com/releases/download/demo-0.1/DemolitionBureau-Demo-Setup.exe';
+const DEMO = 'https://github.com/perseval-BLR/demolition-bureau/releases/download/demo-0.2/DemolitionBureau-Demo-Setup.exe';
 
 /* Трейлер на YouTube, полные ссылки на русский и английский ролик. Пока пусто, играет файл bureau/film/trailer.mp4. */
 const TRAILER = {ru:'', en:''};
