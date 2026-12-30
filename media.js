@@ -10,6 +10,9 @@
 /* Ссылка на демо. Пустая строка: на странице написано «Демо скоро». Адрес файла или страницы загрузки: появится красная кнопка «Скачать демо». */
 const DEMO = 'https://github.com/perseval-BLR/demolition-bureau/releases/download/demo-0.2/DemolitionBureau-Demo-Setup.exe';
 
+/* Другие места, где лежит демо. Пустая строка: пункта в меню «Скачать демо» нет. */
+const STORES = {itch:'https://discosamovar.itch.io/demolition-bureau', jolt:''};
+
 /* Трейлер на YouTube, полные ссылки на русский и английский ролик. Пока пусто, играет файл bureau/film/trailer.mp4. */
 const TRAILER = {ru:'', en:''};
 const trailer = () => TRAILER[document.documentElement.lang] || TRAILER.ru;
