@@ -8,7 +8,7 @@
            файлы лежат в bureau/shots: имя.webp (большой) и имя-s.webp (маленький).
            Их делает скрипт «сайт-скриншоты.py» из обычных снимков.                                   */
 /* Ссылка на демо. Пустая строка: на странице написано «Демо скоро». Адрес файла или страницы загрузки: появится красная кнопка «Скачать демо». */
-const DEMO = '';
+const DEMO = 'https://github.com/perseval-BLR/discosamovar.com/releases/download/demo-0.1/DemolitionBureau-Demo-Setup.exe';
 
 /* Трейлер на YouTube, полные ссылки на русский и английский ролик. Пока пусто, играет файл bureau/film/trailer.mp4. */
 const TRAILER = {ru:'', en:''};
@@ -16,15 +16,17 @@ const trailer = () => TRAILER[document.documentElement.lang] || TRAILER.ru;
 
 const MEDIA = {
   bureau: [
-    {get video(){return trailer()||'film/trailer.mp4'}, poster:'shots/cover.webp', ru:'Трейлер', en:'Trailer'},
+    {get video(){return trailer()||(document.documentElement.lang=='en'?'film/trailer-en.mp4':'film/trailer.mp4')}, poster:'shots/cover.webp', ru:'Трейлер', en:'Trailer'},
     {shot:'rise', ru:'Скворечник', en:'The Birdhouse'},
-    {shot:'bolt', ru:'Гроза', en:'Thunderstorm'},
-    {shot:'street', ru:'Нижняя улица', en:'The lower street'},
+    {shot:'meteor', ru:'Метеорит', en:'Meteor'},
+    {shot:'wave', ru:'Перегрузка кольца', en:'The ring overloads'},
+    {shot:'twister', ru:'Смерч', en:'Tornado'},
     {shot:'lift', ru:'Космический лифт', en:'Space elevator'},
-    {shot:'storm', ru:'Смерч', en:'Tornado'},
+    {shot:'hole', ru:'Чёрная дыра', en:'Black hole'},
+    {shot:'street', ru:'Нижняя улица', en:'The lower street'},
+    {shot:'sand', ru:'Песочные часы треснули', en:'The hourglass breaks'},
+    {shot:'bolt', ru:'Гроза', en:'Thunderstorm'},
     {shot:'desk', ru:'Пульт', en:'The remote'},
-    {shot:'laser', ru:'Луч с орбиты', en:'Orbital beam'},
     {shot:'flywheel', ru:'Маховик', en:'Flywheel'},
-    {shot:'glass', ru:'Песочные часы', en:'Hourglass'},
   ],
 };

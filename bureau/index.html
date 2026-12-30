@@ -28,7 +28,7 @@ h1,p{margin:0}img{display:block}a{color:inherit;text-underline-offset:.2em}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #ff9d2e;outline-offset:3px}
 
-#top{position:relative;height:100svh;min-height:620px;overflow:hidden;isolation:isolate}
+#top{position:relative;height:100svh;min-height:930px;overflow:hidden;isolation:isolate}
 .pic,#fx{position:absolute;inset:0;width:100%;height:100%}
 .pic{left:14%;width:86%;object-fit:cover;object-position:70% 50%;background:#26301f}
 #fx{z-index:2;pointer-events:none}
@@ -39,12 +39,12 @@ nav div{display:flex;gap:2px;padding:4px;border-radius:30px;background:var(--bg)
 nav button{width:44px;height:44px;border:0;border-radius:50%;background:none;font:700 16px Tektur,sans-serif;display:grid;place-items:center}
 nav [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 nav i{width:22px;height:22px;border-radius:50%;border:2px solid #777}
-.hero{position:absolute;z-index:3;left:var(--gap);top:50%;transform:translateY(-50%);width:min(40vw,640px)}
+.hero{position:absolute;z-index:3;left:var(--gap);top:calc(50% + 28px);transform:translateY(-50%);width:min(40vw,640px)}
 .hero p{text-wrap:balance}
 .hero>*+*{margin-top:clamp(14px,1.6vw,26px)}
 .hook{font:800 clamp(28px,2.9vw,56px)/1.08 Tektur,Impact,sans-serif}
 #title{width:100%;height:auto}
-.when{font-size:clamp(18px,1.4vw,26px)}
+.when{font-size:clamp(18px,1.4vw,26px)}.note{font-size:clamp(15px,1vw,18px);line-height:1.45;max-width:62ch;opacity:.86;margin-top:.7em}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 1.4em;border:0;border-radius:8px;background:var(--red);color:#fff;font:800 clamp(18px,1.35vw,24px)/1.1 Tektur,Impact,sans-serif;text-decoration:none}
 .btn:hover{filter:brightness(.88)}
@@ -182,6 +182,7 @@ dl{grid-column:1/-1;margin:0;display:grid;grid-template-columns:repeat(3,minmax(
     <p data-t="line">Игра о сносе зданий, где ничего не записано заранее. Способ выбираете вы, остальное решает физика.</p>
     <div class="acts"><a class="btn" id="demo-get" data-t="get" hidden>Скачать демо</a><button class="btn" id="see" data-t="see">Смотреть трейлер</button><a class="btn b" href="https://boosty.to/perseval" data-t="help">Поддержать на Boosty</a></div>
     <p class="when" id="when" data-t="when">Демо скоро. Выход Q1 2027. PC</p>
+    <p class="note" id="note" data-t="note" hidden>Установщик весит 3 МБ, игру (3,2 ГБ) докачает сам. Если Windows предупредит о неизвестном издателе: «Подробнее», затем «Выполнить в любом случае». Проверено на Windows 11 и RTX 5080. <a href="https://github.com/perseval-BLR/discosamovar.com/releases">Все файлы</a></p>
     <p id="say" aria-live="polite"></p>
   </div>
 </section>
@@ -241,10 +242,10 @@ const keep=(k,v)=>{try{localStorage[k]=v}catch{}},had=k=>{try{return localStorag
 const ORDER=['light','dark','white'];
 
 /* ---------- язык */
-const EN={"g1":"Watch from any angle","g2":"Top view, fly-around, first person and slow-motion replay.","hook":"Bring the house down.<br>Leave the clock alone.","line":"A demolition game where nothing is pre-recorded. You choose the method, physics does the rest.","see":"Watch the trailer","help":"Support on Boosty","when":"Demo soon. Release Q1 2027. PC","p0":"Three things best left alone","v0":"Next to every house stands a machine that is not yours. Do not hit it.","a1":"Every house falls its own way","a2":"The same house comes down differently every way you try.","b1":"Orders with conditions","b2":"Bringing a house down is easy, doing it neatly is harder.","x0":"What the game will have","r0":"What and when","r1":"Now","r1d":"Two eras and a sandbox","r2":"Soon","r2d":"Demo","r3":"Q1 2027","r3d":"Release on PC","r4":"After release","r4d":"New eras and places in updates","t0":"How the destruction works","t1":"Unreal Engine 5.9","t2":"Nanite and Lumen. On NVIDIA RTX graphics cards: path tracing, DLSS, Ray Reconstruction, Frame Generation and Reflex.","t5":"Destruction physics","t6":"Collapse, blast wave, fire and smoke are simulated as you play.","t7":"Real houses","t8":"The houses and vehicles of the yard are built from drawings and photographs.","t13":"This is a game, not an engineering tool: building strength is tuned for gameplay.","fin":"Read it all? You can demolish this too.","boom":"Demolish this site","who":"Disco Samovar, an independent game studio.","pubs":"Publishers and press: <a href=\"../#pub\">contacts and facts</a>","ue":"Made with Unreal Engine 5.9","get":"Get the demo","n1":"ways to bring a house down","n2":"natural and other disasters","n3":"places","n4":"eras","n5":"Plans for the full game, numbers may change."};
+const EN={"g1":"Watch from any angle","g2":"Top view, fly-around, first person and slow-motion replay.","hook":"Bring the house down.<br>Leave the clock alone.","line":"A demolition game where nothing is pre-recorded. You choose the method, physics does the rest.","see":"Watch the trailer","help":"Support on Boosty","when":"Demo soon. Release Q1 2027. PC","note":"The installer is 3 MB and downloads the game (3.2 GB) itself. If Windows warns about an unknown publisher: More info, then Run anyway. Tested on Windows 11 with an RTX 5080. <a href=\"https://github.com/perseval-BLR/discosamovar.com/releases\">All files</a>","p0":"Three things best left alone","v0":"Next to every house stands a machine that is not yours. Do not hit it.","a1":"Every house falls its own way","a2":"The same house comes down differently every way you try.","b1":"Orders with conditions","b2":"Bringing a house down is easy, doing it neatly is harder.","x0":"What the game will have","r0":"What and when","r1":"Now","r1d":"Two eras and a sandbox","r2":"Soon","r2d":"Demo","r3":"Q1 2027","r3d":"Release on PC","r4":"After release","r4d":"New eras and places in updates","t0":"How the destruction works","t1":"Unreal Engine 5.9","t2":"Nanite and Lumen. On NVIDIA RTX graphics cards: path tracing, DLSS, Ray Reconstruction, Frame Generation and Reflex.","t5":"Destruction physics","t6":"Collapse, blast wave, fire and smoke are simulated as you play.","t7":"Real houses","t8":"The houses and vehicles of the yard are built from drawings and photographs.","t13":"This is a game, not an engineering tool: building strength is tuned for gameplay.","fin":"Read it all? You can demolish this too.","boom":"Demolish this site","who":"Disco Samovar, an independent game studio.","pubs":"Publishers and press: <a href=\"../#pub\">contacts and facts</a>","ue":"Made with Unreal Engine 5.9","get":"Get the demo","n1":"ways to bring a house down","n2":"natural and other disasters","n3":"places","n4":"eras","n5":"Plans for the full game, numbers may change."};
 const SAY={ru:['Объект снесён.','Соседние здания не пострадали.','Площадка свободна.','Заказ выполнен.','Можно строить заново.'],en:['Demolished.','The neighbouring buildings are intact.','The site is clear.','Order complete.','Ready to build again.']};
 /* ссылка на демо лежит в media.js (DEMO): пустая строка = «Демо скоро», адрес = кнопка «Скачать демо» */
-if(typeof DEMO!='undefined'&&DEMO){const g=$('#demo-get');g.href=DEMO;g.hidden=false;$('#see').classList.add('b');$('#when').innerHTML='Демо уже можно скачать. Выход Q1 2027. PC';EN.when='The demo is out. Release Q1 2027. PC';const r=document.querySelector('[data-t=r2]'),d=document.querySelector('[data-t=r2d]');r.innerHTML='Уже есть';EN.r2='Out now';d.innerHTML='Демо для всех';EN.r2d='A demo for everyone'}
+if(typeof DEMO!='undefined'&&DEMO){const g=$('#demo-get');g.href=DEMO;g.hidden=false;$('#note').hidden=false;$('#see').classList.add('b');$('#when').innerHTML='Демо уже можно скачать. Выход Q1 2027. PC';EN.when='The demo is out. Release Q1 2027. PC';const r=document.querySelector('[data-t=r2]'),d=document.querySelector('[data-t=r2d]');r.innerHTML='Уже есть';EN.r2='Out now';d.innerHTML='Демо для всех';EN.r2d='A demo for everyone'}
 const T=[...document.querySelectorAll('[data-t]')],RU=T.map(e=>e.innerHTML);let L='ru',n=0;
 const paint=()=>{const th=R.dataset.theme;$('#title').src=`../img/title-${L}-${th=='dark'?'light':'dark'}.webp`;
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==th||b.dataset.v==L))};
